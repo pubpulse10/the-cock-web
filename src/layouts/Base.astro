@@ -107,6 +107,9 @@ const pub = {
         [].forEach.call(document.querySelectorAll('[data-event-date]'), function (el) {
           if (el.getAttribute('data-event-date') < today) el.remove();
         });
+        [].forEach.call(document.querySelectorAll('[data-event-group]'), function (g) {
+          if (!g.querySelector('[data-event-date]')) g.remove();
+        });
         [].forEach.call(document.querySelectorAll('[data-events]'), function (list) {
           if (!list.querySelector('[data-event-date]')) {
             list.hidden = true;

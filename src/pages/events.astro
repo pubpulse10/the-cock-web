@@ -1,22 +1,35 @@
 ---
+// The events diary: a compact list, grouped by month. Each row is a small
+// poster, the date, the title and the first line of the description; the
+// rest of the description opens on request.
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import EventCard from '../components/EventCard.astro';
 import Photo from '../components/Photo.astro';
-import { photo } from '../lib/photos';
-import { upcomingEvents, eventJsonLd } from '../lib/events';
+import { upcomingEvents, eventJsonLd, timeRange, type PubEvent } from '../lib/events';
 import { BUSINESS, SITE_URL } from '../consts';
 
 const events = upcomingEvents();
-const jsonld = await Promise.all(
+
+const rows = await Promise.all(
   events.map(async (e) => {
-    const img = e.image ? await getImage({ src: e.image, width: Math.min(1200, e.image.width), format: 'jpg' }) : undefined;
-    return eventJsonLd(e, img ? SITE_URL + img.src : undefined);
+    const share = e.image ? await getImage({ src: e.image, width: Math.min(1200, e.image.width), format: 'jpg' }) : undefined;
+    const full = e.image ? await getImage({ src: e.image, width: Math.min(1600, e.image.width), format: 'webp' }) : undefined;
+    const lines = (e.blurb ?? '').split(/\n/).filter(Boolean);
+    const flat = lines.join(' ');
+    const cut = flat.length > 150 ? flat.lastIndexOf(' ', 150) : -1;
+    return { e, full, ld: eventJsonLd(e, share ? SITE_URL + share.src : undefined), intro: cut > 0 ? flat.slice(0, cut) + '…' : flat, more: cut > 0 ? lines : [] };
   }),
 );
+
+const d = (iso: string) => new Date(iso + 'T12:00:00Z');
+const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: 'UTC' });
+const monthName = (iso: string) => fmt({ month: 'long', year: 'numeric' }).format(d(iso));
+const months = [...new Set(events.map((e) => e.date.slice(0, 7)))];
+const inMonth = (m: string) => rows.filter((r) => r.e.date.startsWith(m));
+const when = (e: PubEvent) => [fmt({ weekday: 'long' }).format(d(e.date)), timeRange(e)].filter(Boolean).join(' · ');
 ---
 
-<Base path="/events" jsonld={jsonld}>
+<Base path="/events" jsonld={rows.map((r) => r.ld)}>
   <section class="page-head">
     <div class="wrap">
       <p class="eyebrow">Events diary</p>
@@ -30,8 +43,47 @@ const jsonld = await Promise.all(
 
   <section class="section section-tight">
     <div class="wrap">
-      <div class="event-list" data-events="#no-events" hidden={events.length === 0}>
-        {events.map((e, i) => <EventCard event={e} eager={i === 0} />)}
+      <div data-events="#no-events" hidden={events.length === 0}>
+        {
+          months.map((m) => (
+            <section class="diary-month" data-event-group>
+              <h2>{monthName(m + '-01')}</h2>
+              <ul class="diary">
+                {inMonth(m).map(({ e, full, intro, more }) => (
+                  <li class="diary-row" data-event-date={e.endDate ?? e.date}>
+                    <div class="diary-date">
+                      <span class="diary-day">{d(e.date).getUTCDate()}</span>
+                      <span class="diary-mon">{fmt({ month: 'short' }).format(d(e.date))}</span>
+                    </div>
+                    {e.image && full ? (
+                      <a class="diary-poster" href={full.src} data-lightbox data-caption={e.title}>
+                        <Photo item={{ key: e.poster!, image: e.image, alt: `Poster for ${e.title}` }} sizes="(min-width: 700px) 230px, 120px" />
+                      </a>
+                    ) : (
+                      <div class="diary-poster diary-poster-none" aria-hidden="true">{e.category ?? 'The Cock'}</div>
+                    )}
+                    <div class="diary-text">
+                      <h3>{e.title}</h3>
+                      <p class="diary-when">
+                        <time datetime={e.date}>{when(e)}</time>
+                        {e.category && <span class="diary-tag">{e.category}</span>}
+                      </p>
+                      {more.length === 0 && intro && <p class="diary-blurb">{intro}</p>}
+                      {more.length > 0 && (
+                        <details class="diary-more">
+                          <summary><span class="diary-blurb">{intro}</span> <span class="diary-toggle">More</span></summary>
+                          {more.map((line) => <p>{line}</p>)}
+                        </details>
+                      )}
+                      {e.booking && <p class="diary-blurb">{e.booking}</p>}
+                      {e.link && <p class="diary-blurb"><a href={e.link} rel="noopener">More details</a></p>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
       </div>
       <div id="no-events" class="card" hidden={events.length > 0}>
         <h2>New dates are on their way</h2>
@@ -46,30 +98,24 @@ const jsonld = await Promise.all(
   <section class="section band">
     <div class="wrap">
       <h2>Regulars at The Cock</h2>
-      <div class="split">
-        <ul class="cards" style="grid-template-columns:1fr">
-          <li>
-            <div class="card">
-              <h3>Sunday live music</h3>
-              <p>Live music in the bar most Sunday afternoons, from 3pm. Check the diary for who's playing. <a href="/live-music">More about live music</a>.</p>
-            </div>
-          </li>
-          <li>
-            <div class="card">
-              <h3>Wednesday fortnightly quiz</h3>
-              <p>Book your table at the bar or call <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>.</p>
-            </div>
-          </li>
-        </ul>
-        <Photo item={photo('events/03.jpg')} />
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap narrow">
-      <h2>Looking back</h2>
-      <p>Every band, quiz, festival and party we've hosted since 2023 is in our <a href="/past-events">past events</a>.</p>
+      <ul class="cards">
+        <li>
+          <div class="card">
+            <h3>Sunday live music</h3>
+            <p>Live music in the bar most Sunday afternoons, from 3pm. <a href="/live-music">More about live music</a>.</p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <h3>Wednesday fortnightly quiz</h3>
+            <p>Book your table at the bar or call <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>.</p>
+          </div>
+        </li>
+      </ul>
+      <p style="margin-top:1.2rem">
+        Looking back? Every band, quiz, festival and party we've hosted since 2023 is in our
+        <a href="/past-events">past events</a>.
+      </p>
     </div>
   </section>
 </Base>

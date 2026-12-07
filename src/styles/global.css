@@ -128,6 +128,40 @@ a:hover { color: #ffd08a; }
   .slider-nav button:hover { border-color: var(--gold); color: var(--gold); }
 }
 
+/* Events diary: compact rows grouped by month. Posters sit in a 1920x1005
+   landscape frame (the size the owner makes them); other shapes are shown
+   whole inside it rather than cropped. */
+.diary-month { margin-bottom: 1.8rem; }
+.diary-month h2 { font-size: 1.35rem; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; margin-bottom: 0; }
+.diary { list-style: none; margin: 0; padding: 0; }
+.diary-row { display: grid; grid-template-columns: 2.8rem 120px 1fr; gap: 0.8rem; align-items: start; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.diary-date { text-align: center; line-height: 1.1; }
+.diary-day { display: block; font-family: var(--serif); font-size: 1.7rem; color: var(--gold); }
+.diary-mon { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.diary-poster { display: block; aspect-ratio: 1920 / 1005; background: #000; border-radius: 6px; overflow: hidden; }
+.diary-poster img, .diary-poster picture { width: 100%; height: 100%; object-fit: contain; }
+.diary-poster-none { display: grid; place-items: center; background: var(--panel); border: 1px solid var(--line); color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; text-align: center; }
+.diary-text h3 { font-family: var(--sans); font-weight: 600; font-size: 1.08rem; color: var(--ink); margin: 0 0 0.15rem; }
+.diary-when { margin: 0 0 0.25rem; font-size: 0.92rem; color: var(--gold); }
+.diary-tag { margin-left: 0.5rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.5rem; white-space: nowrap; }
+.diary-blurb { margin: 0; font-size: 0.93rem; color: var(--muted); }
+.diary-more summary { list-style: none; cursor: pointer; }
+.diary-more summary::-webkit-details-marker { display: none; }
+.diary-toggle { color: var(--gold); font-size: 0.9rem; text-decoration: underline; white-space: nowrap; }
+.diary-more[open] summary .diary-blurb { display: none; }
+.diary-more[open] .diary-toggle::after { content: ' (close)'; }
+.diary-more p { margin: 0.4rem 0 0; font-size: 0.93rem; color: var(--muted); }
+/* On a phone the description stays folded away behind "More". */
+@media (max-width: 699px) {
+  .diary-row { grid-template-columns: 2.6rem 104px 1fr; gap: 0.7rem; }
+  .diary-more summary .diary-blurb { display: none; }
+  .diary-text > .diary-blurb { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .diary-more[open] { grid-column: 1 / -1; }
+}
+@media (min-width: 700px) {
+  .diary-row { grid-template-columns: 3.4rem 230px 1fr; gap: 1.2rem; align-items: center; }
+}
+
 /* Past events archive */
 .archive-year { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 0.8rem; background: var(--panel); }
 .archive-year > summary { cursor: pointer; padding: 0.9rem 1.2rem; font-family: var(--serif); font-size: 1.3rem; color: var(--gold); }

@@ -93,6 +93,14 @@ file itself. If a page is ever removed, add a 301 for it.
   `events.json`; they move by themselves from `/events` to **`/past-events`**,
   a text-only archive grouped by year (no posters).
 - Posters were downloaded only for events still to come.
+- **`/events` is a compact diary** (owner found the big-card version "too big
+  and clunky", 2026-12-07): one row per event grouped by month, with a date
+  badge, a small poster, title, time, and the description folded behind
+  "More". Tapping the poster opens it full size. `EventCard.astro` is now used
+  only by the home slider.
+- **Posters: 1920 x 1005 landscape** is the owner's standard. The poster frame
+  on `/events` is that exact shape; other shapes are fitted inside it on black
+  (never cropped), so an off-size poster still works but shows black bars.
 - Events have optional `endDate` (multi-day, e.g. beer festivals) and `link`.
 - Oddities left exactly as the owner's diary had them (flagged to him
   2026-12-07): The Rogue Crows on 12 December 2026 mentions the Easter Beer
