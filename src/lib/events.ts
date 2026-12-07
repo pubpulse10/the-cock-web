@@ -1,12 +1,22 @@
-// The ONE list of events (src/data/events.json) feeds the Events page, the
-// home page "Coming up" slider and the Event data Google reads.
+// ONE list of events feeds the Events page, the home page "Coming up" slider,
+// the past-events archive and the Event data Google reads. It is made of:
+//
+//  - src/data/events-feed.json: what the pub has published in DiaryPulse
+//    ("Show this event on our website"). Fetched fresh before every build by
+//    scripts/sync-events.mjs. This is where new events come from.
+//  - src/data/events.json: the old Wix diary, imported once in December 2026.
+//    Kept for the archive and for events already booked in at the time.
+//
+// If the same event is in both (same date and same title), the DiaryPulse one
+// wins, so re-entering an old event in DiaryPulse replaces it, not doubles it.
 //
 // An event stops showing the day after it happens:
 //  - at build time, past events are left out of the page altogether;
 //  - in the browser, a tiny script (see Base.astro) hides any event whose
 //    date has passed since the last build.
 import type { ImageMetadata } from 'astro';
-import raw from '../data/events.json';
+import wix from '../data/events.json';
+import feed from '../data/events-feed.json';
 import { rawImage } from './photos';
 import { BUSINESS, SITE_URL } from '../consts';
 
@@ -30,13 +40,20 @@ export interface PubEvent {
   image?: ImageMetadata;
 }
 
+const sameEventKey = (e: PubEvent) => e.date + '|' + e.title.toLowerCase().replace(/[^a-z0-9]/g, '');
+const fromDiaryPulse = new Set((feed as PubEvent[]).map(sameEventKey));
+const raw: PubEvent[] = [
+  ...(wix as PubEvent[]).filter((e) => !fromDiaryPulse.has(sameEventKey(e))),
+  ...(feed as PubEvent[]),
+];
+
 /** Today's date in the UK, as YYYY-MM-DD. */
 export const ukToday = () =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 export const upcomingEvents = (): PubEvent[] => {
   const today = ukToday();
-  return (raw as PubEvent[])
+  return raw
     .filter((e) => (e.endDate ?? e.date) >= today)
     .sort((a, b) => (a.date + (a.start ?? '')).localeCompare(b.date + (b.start ?? '')))
     .map((e) => ({ ...e, image: e.poster ? rawImage(e.poster) : undefined }));
@@ -45,7 +62,7 @@ export const upcomingEvents = (): PubEvent[] => {
 /** Events that have happened, newest first, for the archive page. Text only. */
 export const pastEvents = (): PubEvent[] => {
   const today = ukToday();
-  return (raw as PubEvent[])
+  return raw
     .filter((e) => (e.endDate ?? e.date) < today)
     .sort((a, b) => (b.date + (b.start ?? '')).localeCompare(a.date + (a.start ?? '')));
 };

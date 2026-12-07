@@ -3,7 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import meta from '../data/photos.json';
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/**/*.{jpg,png}', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/**/*.{jpg,jpeg,png,webp}', { eager: true });
 
 export interface PhotoItem {
   key: string;

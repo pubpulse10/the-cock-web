@@ -4,3 +4,5 @@ dist/
 photos-original/
 .env
 .wrangler/
+src/data/events-feed.json
+src/assets/photos/events/dp-*

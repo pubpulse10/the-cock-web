@@ -82,7 +82,8 @@ file itself. If a page is ever removed, add a 301 for it.
   leaves past events out, and a small script in `Base.astro` removes any that
   have passed since the last build. When nothing is upcoming, both pages show
   the regular fixtures instead (live music most Sundays, Wednesday fortnightly quiz).
-- To add an event: put the poster in `src/assets/photos/events/`, add an entry
+- To add an event BY HAND (the old route; new events now come from DiaryPulse,
+  see below): put the poster in `src/assets/photos/events/`, add an entry
   to `events.json` (and the poster's alt text to `photos.json` is NOT needed:
   event posters get their alt text from the title), build, deploy.
 - **The whole Wix diary was imported on 2026-12-07** from the owner's export
@@ -107,9 +108,26 @@ file itself. If a page is ever removed, add a 301 for it.
   Festival; Reignite on 18 December 2026 mentions a bank holiday weekend;
   Cold Sweat on 28 February 2027 is timed 12 noon to 1pm; Back Porch on
   6 March 2027 runs to 7 March but is described as an afternoon.
-- Possible later step: have DiaryPulse publish its `pub_event` entries as a
-  public feed and build this list from it. DiaryPulse has no public events
-  feed today (checked 2026-12-07).
+- **New events come from DiaryPulse (built 2026-12-07).** The owner adds a
+  pub event in DiaryPulse, ticks "Show this event on our website" and adds a
+  poster. `scripts/sync-events.mjs` runs before every build (`prebuild` and
+  `predev`), reads `<widgetUrl>/events.json`, downloads posters for events
+  still to come as `src/assets/photos/events/dp-*`, and writes
+  `src/data/events-feed.json`. Both are generated and git-ignored.
+  `src/lib/events.ts` merges the feed with `events.json`; where both have the
+  same date and title the DiaryPulse one wins. `events.json` is now the frozen
+  Wix import: only Claude edits it (to correct or remove an old entry).
+- The DiaryPulse address lives in ONE place, `src/data/diarypulse.json`
+  (`widgetUrl` = the "Direct link" from DiaryPulse > Settings > Enquiry
+  widget). It drives both the Roosters enquiry form and the events feed.
+  **It is still empty**, so the site runs on `events.json` alone until the
+  owner supplies the link.
+- If the feed cannot be read, a Cloudflare build fails on purpose (the live
+  site keeps its events); a local build warns and uses the last copy.
+- The site only changes when it rebuilds. DiaryPulse triggers that through a
+  Cloudflare Pages deploy hook saved in DiaryPulse > Settings > Enquiry widget
+  > Website rebuild link. **Not yet created** (owner creates it in Cloudflare:
+  the Pages project > Settings > Builds > Deploy hooks).
 
 ## Forms
 

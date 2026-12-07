@@ -1,4 +1,5 @@
 // Business facts. Change them here, never in a page.
+import diarypulse from './data/diarypulse.json';
 export const SITE_URL = 'https://www.the-cock.co.uk';
 export const LIVE = process.env.SITE_LIVE === 'true';
 
@@ -24,10 +25,13 @@ export const TABLE_BOOKING_URL = 'https://kuulseats.com/book/4261';
 // Cock Rewards is run on PerkPulse. This is the public join link.
 export const REWARDS_JOIN_URL = 'https://perkpulse.pubpulse.co.uk/J/the-cock';
 
-// The Roosters Room enquiry form is DiaryPulse's public widget. Paste the
-// "Direct link" from DiaryPulse > Settings > Enquiry widget here. While it is
-// empty the page shows phone and email instead of the form.
-export const DIARYPULSE_WIDGET_URL = '';
+// The Roosters Room enquiry form is DiaryPulse's public widget, and the events
+// diary reads DiaryPulse's events feed at the same address. The "Direct link"
+// from DiaryPulse > Settings > Enquiry widget goes in src/data/diarypulse.json
+// (one place, because scripts/sync-events.mjs reads it too). While it is empty
+// the Roosters page shows phone and email instead of the form, and the events
+// come only from src/data/events.json.
+export const DIARYPULSE_WIDGET_URL: string = diarypulse.widgetUrl;
 
 export const GLENDOWER_URL = 'https://www.glendowerbb.com';
 export const DRAYMANS_URL = 'https://www.glendowerbb.com/draymans-rest';
