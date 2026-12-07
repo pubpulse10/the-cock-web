@@ -114,9 +114,12 @@ file itself. If a page is ever removed, add a 301 for it.
   `predev`), reads `<widgetUrl>/events.json`, downloads posters for events
   still to come as `src/assets/photos/events/dp-*`, and writes
   `src/data/events-feed.json`. Both are generated and git-ignored.
-  `src/lib/events.ts` merges the feed with `events.json`; where both have the
-  same date and title the DiaryPulse one wins. `events.json` is now the frozen
-  Wix import: only Claude edits it (to correct or remove an old entry).
+  `src/lib/events.ts` merges the feed with `events.json`. A DiaryPulse event
+  replaces an old one on the same date when the titles match (one inside the
+  other, or sharing a telling word such as "quiz") and KEEPS whatever it leaves
+  blank from the old one (description, times, link, poster). So the owner can
+  tick "Show on website" on an entry just to swap a poster. `events.json` is
+  now the frozen Wix import: only Claude edits it.
 - The DiaryPulse address lives in ONE place, `src/data/diarypulse.json`
   (`widgetUrl` = the "Direct link" from DiaryPulse > Settings > Enquiry
   widget). It drives both the Roosters enquiry form and the events feed.
@@ -126,8 +129,8 @@ file itself. If a page is ever removed, add a 301 for it.
   site keeps its events); a local build warns and uses the last copy.
 - The site only changes when it rebuilds. DiaryPulse triggers that through a
   Cloudflare Pages deploy hook saved in DiaryPulse > Settings > Enquiry widget
-  > Website rebuild link. **Not yet created** (owner creates it in Cloudflare:
-  the Pages project > Settings > Builds > Deploy hooks).
+  > Website rebuild link. Created and saved 2026-12-07; proven end to end with
+  a test event the same day.
 
 ## Forms
 

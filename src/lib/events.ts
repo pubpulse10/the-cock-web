@@ -7,8 +7,8 @@
 //  - src/data/events.json: the old Wix diary, imported once in December 2026.
 //    Kept for the archive and for events already booked in at the time.
 //
-// If the same event is in both (same date and same title), the DiaryPulse one
-// wins, so re-entering an old event in DiaryPulse replaces it, not doubles it.
+// If the same event is in both, the DiaryPulse one replaces the old one and
+// keeps any of the old details it leaves blank (see below).
 //
 // An event stops showing the day after it happens:
 //  - at build time, past events are left out of the page altogether;
@@ -40,12 +40,42 @@ export interface PubEvent {
   image?: ImageMetadata;
 }
 
-const sameEventKey = (e: PubEvent) => e.date + '|' + e.title.toLowerCase().replace(/[^a-z0-9]/g, '');
-const fromDiaryPulse = new Set((feed as PubEvent[]).map(sameEventKey));
-const raw: PubEvent[] = [
-  ...(wix as PubEvent[]).filter((e) => !fromDiaryPulse.has(sameEventKey(e))),
-  ...(feed as PubEvent[]),
-];
+// A DiaryPulse event REPLACES an old Wix one when they are the same event:
+// same date, and either one title is a shorter form of the other ("Quiz Night"
+// and "Quiz Night At The Cock!") or the titles share a telling word ("Pub
+// Quiz" and "Quiz Night At The Cock!") and are not two different types of
+// event. Two different acts on one day share no such word, so both stay.
+// Whatever the DiaryPulse entry leaves blank (description, times, link,
+// poster) is carried over from the old one, so the owner can publish an entry
+// just to change the poster without retyping everything else.
+const squash = (s?: string) => (s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const within = (a: string, b: string) => a.length >= 4 && b.length >= 4 && (a.includes(b) || b.includes(a));
+const COMMON = new Set(['night', 'cock', 'with', 'live', 'music', 'from', 'party', 'event', 'special', 'dereham', 'christmas', 'years', 'tribute', 'band']);
+const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !COMMON.has(w));
+const sameEvent = (w: PubEvent, e: PubEvent) => {
+  if (within(squash(w.title), squash(e.title))) return true;
+  if (w.category && e.category && !within(squash(w.category), squash(e.category))) return false;
+  const mine = new Set(words(e.title));
+  return words(w.title).some((x) => mine.has(x));
+};
+
+const replaced = new Set<PubEvent>();
+const merged: PubEvent[] = (feed as PubEvent[]).map((e) => {
+  const old = (wix as PubEvent[]).find((w) => w.date === e.date && !replaced.has(w) && sameEvent(w, e));
+  if (!old) return e;
+  replaced.add(old);
+  return {
+    ...e,
+    start: e.start ?? old.start,
+    end: e.end ?? old.end,
+    endDate: e.endDate ?? old.endDate,
+    blurb: e.blurb || old.blurb,
+    link: e.link ?? old.link,
+    booking: e.booking ?? old.booking,
+    poster: e.poster ?? old.poster,
+  };
+});
+const raw: PubEvent[] = [...(wix as PubEvent[]).filter((e) => !replaced.has(e)), ...merged];
 
 /** Today's date in the UK, as YYYY-MM-DD. */
 export const ukToday = () =>
