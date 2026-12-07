@@ -1,0 +1,189 @@
+# The Cock website: Claude Code context
+
+The website for **The Cock**, a real ale freehouse at 28 Norwich Street,
+Dereham, Norfolk (`https://www.the-cock.co.uk`). Being rebuilt from Wix as a
+static Astro site for Cloudflare Pages, on the same pattern as the owner's
+other site, `glendowerbb-web` (read that project's CLAUDE.md for the go-live
+and DNS lessons). The owner is Steve.
+
+**Claude Code makes every change. The owner does not run git commands.**
+Explain what changed in plain English.
+
+## Status (update this as it changes)
+
+- **Built locally on 2026-12-07. NOT deployed, NOT in git, no GitHub repo and
+  no Cloudflare Pages project yet.** The live site is still Wix.
+- Checked locally on 2026-12-07 (`npm run build`, `npm run check:links`,
+  `astro preview`): all 12 pages return 200 with one H1 each; titles,
+  descriptions, canonicals, internal links, images and the sitemap all pass;
+  no sideways scroll at phone width. The `_redirects` rules have NOT been
+  exercised yet (they need Cloudflare, or `npx wrangler pages dev dist`).
+- **DNS for the-cock.co.uk is hosted at Wix** (`ns12/ns13.wixdns.net`) and
+  email is Google (`aspmx.l.google.com`). Same trap as Glendower: Wix must
+  NOT be cancelled until DNS has been moved off it. Never touch MX records.
+
+## Why the site is being rebuilt
+
+1. Wix costs too much.
+2. "Hidden" Wix pages were still in the sitemap and open to Google
+   (a 2024 "we're retiring" letter, 2023 one-off events, an empty page).
+3. The events diary and home slider were a third-party iframe and poster
+   images: Google could read no event names or dates.
+4. Wix loaded 126 files (97 scripts) for a 170-word home page.
+
+## Pages: these 12 are the whole site (owner agreed 2026-12-07)
+
+`/`, `/about-us`, `/ourfood`, `/events`, `/live-music`,
+`/roosters-events-room`, `/stay`, `/rewards`, `/job-opportunities`,
+`/contact`, `/terms` (footer link only), and `/past-events` (the events
+archive, linked from `/events`; added when the owner asked to keep old events).
+
+- URLs are kept exactly as they were on Wix: no trailing slash, no `.html`.
+  `astro.config.mjs` sets `build.format: 'file'` and `trailingSlash: 'never'`.
+  Do not change those two settings.
+- **The owner said no to:** a free-beer page, gift vouchers, a festivals page,
+  the "opportunity" (retirement letter) page, and any tickets page or online
+  sales. Do not add them back.
+- `/rewards` is the Cock Rewards page: the loyalty card runs on PerkPulse
+  (`REWARDS_JOIN_URL` in `src/consts.ts`).
+- The old gallery is now a section of `/about-us`; the old `/your-event`
+  enquiry page is the bottom of `/roosters-events-room`.
+
+## Redirects (`public/_redirects`)
+
+Every retired Wix address 301s to its nearest live page. The table is the
+file itself. If a page is ever removed, add a 301 for it.
+
+## Events: one list feeds everything
+
+- **`src/data/events.json` is the single list.** Each entry: `title`, `date`
+  (YYYY-MM-DD), optional `start`/`end` (24h HH:MM), `category`, `poster`
+  (a file in `src/assets/photos/events/`), `blurb`, `booking` (plain text on
+  how to book; there are no online ticket sales).
+- It feeds the `/events` page, the home page "Coming up" slider, and the
+  `Event` structured data Google reads (`src/lib/events.ts`).
+- **Events drop off by themselves** the day after they happen: the build
+  leaves past events out, and a small script in `Base.astro` removes any that
+  have passed since the last build. When nothing is upcoming, both pages show
+  the regular fixtures instead (live music most Sundays, Wednesday fortnightly quiz).
+- To add an event: put the poster in `src/assets/photos/events/`, add an entry
+  to `events.json` (and the poster's alt text to `photos.json` is NOT needed:
+  event posters get their alt text from the title), build, deploy.
+- **The whole Wix diary was imported on 2026-12-07** from the owner's export
+  (`data-source/wix-events.csv`, 349 events, March 2023 to December 2027) by
+  `scripts/import-events.mjs`. Do not run that script again once events are
+  being added to `events.json` by hand: it rebuilds the file from the CSV.
+- **The owner wants the old events kept.** Past events are never deleted from
+  `events.json`; they move by themselves from `/events` to **`/past-events`**,
+  a text-only archive grouped by year (no posters).
+- Posters were downloaded only for events still to come.
+- Events have optional `endDate` (multi-day, e.g. beer festivals) and `link`.
+- Oddities left exactly as the owner's diary had them (flagged to him
+  2026-12-07): The Rogue Crows on 12 December 2026 mentions the Easter Beer
+  Festival; Reignite on 18 December 2026 mentions a bank holiday weekend;
+  Cold Sweat on 28 February 2027 is timed 12 noon to 1pm; Back Porch on
+  6 March 2027 runs to 7 March but is described as an afternoon.
+- Possible later step: have DiaryPulse publish its `pub_event` entries as a
+  public feed and build this list from it. DiaryPulse has no public events
+  feed today (checked 2026-12-07).
+
+## Forms
+
+A static site has nowhere to post a form, so:
+
+- **Roosters Room enquiry**: DiaryPulse's public enquiry widget in an iframe.
+  **`DIARYPULSE_WIDGET_URL` in `src/consts.ts` is empty**: paste the "Direct
+  link" from DiaryPulse > Settings > Enquiry widget. Until then the page shows
+  email and phone buttons. The widget posts its height as
+  `{ ppEnquiryHeight }`, which the page uses to size the frame.
+- **Band enquiries, job applications, mailing list**: email links
+  (`mailto()` in `src/consts.ts`). The Wix forms (including CV upload and the
+  old ShoutOut mailing list sign-up) were not recreated. A Brevo sign-up form
+  could replace the mailing-list link later.
+- **Table bookings**: link to the kitchen's own page (`TABLE_BOOKING_URL`).
+
+## SEO rules
+
+- Titles and descriptions are in `src/data/seo.ts`. Unlike Glendower these are
+  NEW (the Wix ones were duplicated or wrong).
+- One H1 per page. Every image has alt text (`src/data/photos.json`).
+- `BarOrPub` structured data on every page (`Base.astro`): address, phone,
+  opening hours, cuisine, menu link. `/ourfood` adds `Menu` data; `/events`
+  adds one `Event` per upcoming event.
+- Canonicals point at `https://www.the-cock.co.uk/...` (www is the main
+  address; the bare domain redirects to it).
+- A build is **staging unless `SITE_LIVE=true`**: staging adds noindex to
+  every page and header. Set it on Cloudflare only at go-live.
+
+## Content rules
+
+- Every fact on the site came from the Wix site or from the owner. Never
+  invent events, prices, hours or claims.
+- Opening hours and food hours are in `src/consts.ts` (used by the footer,
+  the contact page and Google's data). Change them there only.
+- **The food menu is typed out in `src/data/menu.ts`** from the printed menus
+  (December 2026) so Google can read it. When the menu changes, update that
+  file AND the two menu images in `src/assets/photos/food/`. Allergen notes
+  are deliberately not typed out; the page points to the printed menu.
+- The kitchen is "Love at First Bite", run from the hatch, Caribbean food.
+- Draymans Rest bookings go to the Glendower site (`DRAYMANS_URL`).
+- The footer credits PubPulse with a plain followed link, on purpose.
+- British spelling. Dates as "20 July 2026".
+
+## Images
+
+- Pulled from Wix by `scripts/fetch-wix.sh` (one-off), then shrunk to web
+  masters by `scripts/prepare-photos.mjs` (longest edge 2000px). The masters
+  in `src/assets/photos/` are what gets committed.
+- `src/data/photos.json` holds the alt text and caption for every photo. A
+  photo without an entry fails the build.
+- Astro builds the responsive WebP sizes at build time (`Photo.astro`).
+- Stock images, the blurred meme on the old rewards page and the Glendower
+  logo were dropped.
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| Business details, hours, nav, outside links | `src/consts.ts` |
+| Page titles and descriptions | `src/data/seo.ts` |
+| Events list | `src/data/events.json` (logic in `src/lib/events.ts`) |
+| Food menu | `src/data/menu.ts` |
+| Photo alt text and captions | `src/data/photos.json` |
+| Page shell, structured data, lightbox | `src/layouts/Base.astro` |
+| Redirects | `public/_redirects` |
+| Headers (noindex on staging) | generated by `astro.config.mjs` |
+
+## Commands
+
+- `npm run build` then `npm run preview`: build and view locally.
+- `npm run check:links`: checks every internal link, image and anchor in
+  `dist/` and that all 12 pages have the right title and description.
+
+## Still to do
+
+2. Owner: the DiaryPulse enquiry widget link; Search Console access; the Wix
+   renewal date.
+3. Git repo (`pubpulse10/the-cock-web`, private) and a Cloudflare Pages
+   project, staging on `*.pages.dev` first. Needs the owner's go-ahead.
+4. On staging: test every `_redirects` rule, PageSpeed, phone/tablet/desktop.
+5. Go-live: `SITE_LIVE=true`, custom domain, change the `www` CNAME in Wix's
+   DNS manager (record the full zone first, as was done for Glendower).
+6. Move DNS off Wix BEFORE Wix is cancelled. Never change the Google MX
+   records.
+
+## Settled with the owner (2026-12-07)
+
+- **Open mic is discontinued.** No open mic content on the site; `/open-mic`
+  redirects to `/live-music`.
+- **The CAMRA discount has gone.** The treble-CAMRA section was removed from
+  `/terms`, and the mention of it in the loyalty card rules. (The CAMRA
+  *award* photos in the gallery stay.)
+- **Always looking for staff**: the bar staff wording on `/job-opportunities`
+  is permanent, not a dated vacancy.
+- **Live music is on most Sundays, not all**: say "most Sunday afternoons",
+  never "every Sunday".
+
+## Open questions for the owner
+
+- Mailing list: keep the email link, or set up a Brevo sign-up form?

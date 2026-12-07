@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import { photo, photos } from '../lib/photos';
+
+const gallery = photos(...Array.from({ length: 16 }, (_, i) => `gallery/${String(i + 1).padStart(2, '0')}.jpg`));
+---
+
+<Base path="/about-us">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Like pubs used to be</p>
+      <h1>About The Cock Freehouse</h1>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap split">
+      <div>
+        <p class="lead">
+          The Cock opened its doors in January 2020 with a determination to roll back the years and establish a
+          'proper pub', where great ales are the centrepiece of a place people come to enjoy a great atmosphere with
+          friends old and new. Just like pubs used to be.
+        </p>
+        <p>
+          In the bar you won't find distracting screens or fruit machines, but you will find quirky decoration and
+          artefacts in a beautiful listed building of 1695. It's a formula that has earned us industry awards and
+          recognition, plus the support of our cherished customers.
+        </p>
+        <p>
+          As well as a wide range of quality real ales, wines, beers, cocktails and spirits, you'll find hot fresh
+          food from our Caribbean kitchen, where Chef Ashley works his magic every day from lunchtime (except
+          Mondays). <a href="/ourfood">See the menu</a>.
+        </p>
+        <p>
+          Live music and events feature very regularly in our calendar. We love blues, country and indie, but mix it
+          up with classic rock and pop for that nostalgia overload! <a href="/events">See what's on</a>.
+        </p>
+        <p>We hope to see you soon!</p>
+      </div>
+      <Photo item={photo('about/01.jpg')} eager />
+    </div>
+  </section>
+
+  <section class="section band" id="gallery">
+    <div class="wrap">
+      <h2>Gallery</h2>
+      <p class="muted">Awards, festivals and celebrations at The Cock. Select a photo to see it full size.</p>
+      <PhotoGrid items={gallery} />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import { photos } from '../lib/photos';
+import { MENU } from '../data/menu';
+import { TABLE_BOOKING_URL, BUSINESS, FOOD_HOURS, SITE_URL } from '../consts';
+
+const menuLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: 'Love at First Bite at The Cock',
+  url: `${SITE_URL}/ourfood`,
+  hasMenuSection: MENU.map((s) => ({
+    '@type': 'MenuSection',
+    name: s.title,
+    hasMenuItem: s.dishes.map((d) => ({ '@type': 'MenuItem', name: d.name, ...(d.note ? { description: d.note } : {}) })),
+  })),
+};
+---
+
+<Base path="/ourfood" jsonld={[menuLd]}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Love at First Bite, at the hatch</p>
+      <h1>Food at The Cock</h1>
+      <p class="lead">
+        Love at First Bite operate from The Cock, serving a delicious Caribbean menu from our kitchen hatch. Food is
+        served from 12 noon every day except Monday.
+      </p>
+      <p>
+        This is an informal street food dining experience, so you can just turn up and find a table, or take away.
+        If you'd like to reserve a table, you can book one online.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href={TABLE_BOOKING_URL} rel="noopener">Book a table</a>
+        <a class="btn btn-ghost" href={BUSINESS.phoneHref}>Takeaway: {BUSINESS.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <h2>Food service hours</h2>
+      <dl class="hours" style="max-width:26rem">
+        {FOOD_HOURS.map((d) => (<><dt>{d.day}</dt><dd>{d.label}</dd></>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <h2>The menu</h2>
+      <div class="menu-cols">
+        {
+          MENU.map((s) => (
+            <div class="menu-section">
+              <h3>{s.title}</h3>
+              <ul class="menu-list">
+                {s.dishes.map((d) => (
+                  <li>
+                    <div class="menu-item"><span>{d.name}</span><span>{d.price}</span></div>
+                    {d.note && <p>{d.note}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p class="muted">
+        Many dishes are gluten free or dairy free, or can be made so on request. Allergen details are on the printed
+        menu below: please ask at the hatch before you order.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>The printed menu</h2>
+      <p class="muted">Select a menu to read it full size.</p>
+      <PhotoGrid items={photos('food/01.jpg', 'food/02.jpg')} shape="tall" />
+      <p style="margin-top:1.2rem">
+        Planning a party? We can cater for events in our <a href="/roosters-events-room">Roosters Events Room</a>,
+        with three buffet options.
+      </p>
+    </div>
+  </section>
+</Base>

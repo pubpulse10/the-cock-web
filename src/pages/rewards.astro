@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { photo } from '../lib/photos';
+import { REWARDS_JOIN_URL } from '../consts';
+
+const qr = photo('rewards/01.png');
+---
+
+<Base path="/rewards">
+  <section class="section">
+    <div class="wrap split split-wide-text">
+      <div>
+        <p class="eyebrow">Cock Rewards · our free loyalty card</p>
+        <h1>Join Cock Rewards and your first drink's on us</h1>
+        <p class="lead">
+          Scan the QR code and join in under a minute, and we'll stand you a drink on your next visit to The Cock.
+        </p>
+        <p>Scan with your phone camera. Nothing to download, nothing to install.</p>
+        <div class="btn-row">
+          <a class="btn" href={REWARDS_JOIN_URL} rel="noopener">Join Cock Rewards</a>
+        </div>
+        <p class="muted">Gain rewards points every time you eat or drink with us.</p>
+      </div>
+      <a href={REWARDS_JOIN_URL} rel="noopener" class="qr">
+        <Image src={qr.image} alt="QR code to join Cock Rewards" width={280} densities={[1, 2]} loading="eager" />
+      </a>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="cards cards-3">
+        <li>
+          <div class="card">
+            <h3>1. Scan and join</h3>
+            <p>
+              Point your phone camera at the code and fill in a few details. Your Rewards card opens straight away.
+              Save it to your home screen so it's always to hand.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <h3>2. Show your card at the bar</h3>
+            <p>Next time you're in, show your card when you order. We'll scan it and your free drink is ready to enjoy.</p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <h3>3. Keep collecting</h3>
+            <p>
+              Every visit counts towards rewards from the bar. We'll also send members-only treats and offers straight
+              to your card.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Why join?</h2>
+        <ul class="ticks">
+          <li>A free drink to start, on us, on your first visit as a member: a pint, a glass of wine or a short and mixer</li>
+          <li>Rewards that add up the more often you pop in</li>
+          <li>Members-only offers from time to time, for regulars only</li>
+          <li>A birthday treat every year</li>
+          <li>Gift a drink this Christmas: buy a pint for a mate at the bar and send it straight to their card</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Good to know</h2>
+        <ul class="ticks">
+          <li>It's free to join, and there's no app to install. Your card lives in your phone's browser.</li>
+          <li>Your welcome drink unlocks the first time your card is scanned at our bar, not when you sign up.</li>
+          <li>Your card's code changes every few seconds, so a screenshot won't work. Open the card itself at the bar.</li>
+          <li>We'll only send you offers if you say yes, and you can unsubscribe at any time.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

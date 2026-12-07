@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { BUSINESS, OPENING, FOOD_HOURS, PUBPULSE } from '../consts';
+import { photo } from '../lib/photos';
+
+const badges = [
+  { p: photo('brand/02.jpg'), href: undefined, h: 44 },
+  { p: photo('brand/03.jpg'), href: 'https://cask-marque.co.uk/', h: 64 },
+  { p: photo('brand/04.png'), href: 'https://savebritishpubs.co.uk/', h: 64 },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-title">Find us</p>
+      <address>
+        {BUSINESS.name}<br />
+        {BUSINESS.street}<br />
+        {BUSINESS.town}, {BUSINESS.county} {BUSINESS.postcode}
+      </address>
+      <p>
+        <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a><br />
+        <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+      </p>
+      <p><a href={BUSINESS.mapsUrl} rel="noopener">Get directions</a></p>
+    </div>
+
+    <div>
+      <p class="footer-title">Pub opening hours</p>
+      <dl class="hours">
+        {OPENING.map((d) => (<><dt>{d.day}</dt><dd>{d.label}</dd></>))}
+      </dl>
+    </div>
+
+    <div>
+      <p class="footer-title">Food service hours</p>
+      <dl class="hours">
+        {FOOD_HOURS.map((d) => (<><dt>{d.day}</dt><dd>{d.label}</dd></>))}
+      </dl>
+      <ul class="footer-links">
+        <li><a href="/ourfood">See the menu</a></li>
+        <li><a href="/terms">Terms &amp; offers</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <ul class="badges">
+        {
+          badges.map((b) => {
+            const img = <Image src={b.p.image} alt={b.p.alt} height={b.h} width={Math.round((b.h * b.p.image.width) / b.p.image.height)} densities={[1, 2]} loading="lazy" />;
+            return <li>{b.href ? <a href={b.href} rel="noopener">{img}</a> : img}</li>;
+          })
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap powered">
+    <a href={PUBPULSE.url}><img src="/pubpulse-logo.webp" alt="PubPulse: software for pubs" width="150" height="54" loading="lazy" /></a>
+    <p>
+      <strong>{BUSINESS.name}: powered by PubPulse.</strong> All of our management and administration runs on PubPulse apps,
+      which are developed right here at The Cock and offered by subscription throughout the pub sector.
+      <a href={PUBPULSE.url}>PubPulse: {PUBPULSE.strapline}</a>.
+    </p>
+  </div>
+
+  <div class="wrap footer-base">
+    <p>&copy; {new Date().getFullYear()} {BUSINESS.name}, {BUSINESS.town}</p>
+  </div>
+</footer>

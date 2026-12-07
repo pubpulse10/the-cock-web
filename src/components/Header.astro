@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { BUSINESS, NAV } from '../consts';
+import { photo } from '../lib/photos';
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const logo = photo('brand/01.png');
+---
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="/" class="brand">
+      <Image src={logo.image} alt="The Cock pub sign" width={52} height={52} densities={[1, 2]} loading="eager" class="brand-mark" />
+      <span class="brand-text">
+        <span class="brand-name">{BUSINESS.name}</span>
+        <span class="brand-sub">{BUSINESS.strapline} · Dereham</span>
+      </span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul class="wrap nav-list">
+      {
+        NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script is:inline>
+  (function () {
+    var b = document.querySelector('.menu-button');
+    var n = document.getElementById('site-nav');
+    if (!b || !n) return;
+    b.addEventListener('click', function () {
+      var open = n.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>

@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import { photo, photos } from '../lib/photos';
+import { DRAYMANS_URL, GLENDOWER_URL } from '../consts';
+---
+
+<Base path="/stay">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Self-catering in Dereham town centre</p>
+      <h1>Stay with us at Draymans Rest</h1>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap split">
+      <div>
+        <p class="lead">
+          Here at The Cock we have a lovely self-catering apartment in our grounds called Draymans Rest. It sleeps
+          4 plus 2 and is perfect for a town centre stay. If you're planning to attend an event at The Cock, it's
+          super convenient!
+        </p>
+        <ul class="ticks">
+          <li>Fully equipped kitchen, including a clothes washer and drier for those keen on the outdoors</li>
+          <li>Pets and children welcome</li>
+          <li>High chair, stair gate and pop-up travel cot available</li>
+          <li>Next to our award-winning pub and all the town centre facilities Dereham has to offer</li>
+        </ul>
+        <p>
+          Planning a larger family get-together or celebration? Our <a href="/roosters-events-room">Roosters Events Room</a>
+          is next to Draymans, so your guests can relax in your own private room with the pub, and of course the bar,
+          next door.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href={DRAYMANS_URL} rel="noopener">Prices and booking</a>
+        </div>
+        <p class="muted">Bookings are taken by our sister company, Glendower Guest Apartments.</p>
+      </div>
+      <Photo item={photo('stay/10.jpg')} eager />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <h2>Inside Draymans Rest</h2>
+      <PhotoGrid items={photos('stay/03.jpg', 'stay/05.jpg', 'stay/07.jpg', 'stay/04.jpg', 'stay/06.jpg', 'stay/08.jpg', 'stay/09.jpg', 'stay/11.jpg')} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Need more room? Glendower Guest Apartments</h2>
+        <p>
+          We have a further 7 apartments at Glendower Guest Apartments, our sister company, just 200 yards from The
+          Cock. If your event needs much more accommodation, Glendower can help.
+        </p>
+        <p><a class="btn btn-ghost" href={GLENDOWER_URL} rel="noopener">Visit glendowerbb.com</a></p>
+      </div>
+      <Photo item={photo('stay/02.jpg')} />
+    </div>
+  </section>
+</Base>

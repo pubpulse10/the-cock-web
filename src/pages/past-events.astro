@@ -1,0 +1,54 @@
+---
+// The archive: every event that has already happened, newest first, grouped
+// by year. Text only (no posters), built from the same events list.
+import Base from '../layouts/Base.astro';
+import { pastEvents, shortDate, timeRange } from '../lib/events';
+
+const events = pastEvents();
+const years = [...new Set(events.map((e) => e.date.slice(0, 4)))];
+const firstLine = (s: string) => {
+  const t = s.replace(/\n+/g, ' ');
+  return t.length > 260 ? t.slice(0, t.lastIndexOf(' ', 260)) + '…' : t;
+};
+---
+
+<Base path="/past-events">
+  <section class="page-head">
+    <div class="wrap narrow">
+      <p class="eyebrow">Events diary</p>
+      <h1>Past events at The Cock</h1>
+      <p class="lead">
+        The bands, festivals, quizzes and parties we've hosted. Looking for what's next?
+        <a href="/events">See what's on</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap narrow">
+      {
+        years.map((y, i) => {
+          const list = events.filter((e) => e.date.startsWith(y));
+          return (
+            <details class="archive-year" open={i === 0}>
+              <summary>{y} <span>{list.length} events</span></summary>
+              <ul class="archive-list">
+                {list.map((e) => (
+                  <li>
+                    <p class="archive-when">
+                      <time datetime={e.date}>{shortDate(e.date)}</time>
+                      {timeRange(e) && <span> · {timeRange(e)}</span>}
+                      {e.category && <span> · {e.category}</span>}
+                    </p>
+                    <h3>{e.title}</h3>
+                    {e.blurb && <p class="archive-blurb">{firstLine(e.blurb)}</p>}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })
+      }
+    </div>
+  </section>
+</Base>

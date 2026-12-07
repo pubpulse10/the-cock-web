@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import { photo, photos } from '../lib/photos';
+import { BUSINESS, DIARYPULSE_WIDGET_URL, mailto } from '../consts';
+---
+
+<Base path="/roosters-events-room">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Function room hire in Dereham</p>
+      <h1>Roosters Events Room</h1>
+      <p class="lead">Ideal for all kinds of occasions, celebrations and meetings. A private room, but very close to the bar.</p>
+      <div class="btn-row"><a class="btn" href="#enquire">Check availability</a></div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap split">
+      <div>
+        <h2>The room</h2>
+        <ul class="ticks">
+          <li>Seated capacity 40, with comfy conference chairs</li>
+          <li>Larger groups can be accommodated and catered for with use of the pub</li>
+          <li>75-inch HD TV for great graphics</li>
+          <li>Soundbar and subwoofer for quality sound</li>
+          <li>Windows computer linked to the TV, ideal for business and presentations</li>
+          <li>Aerial connection for live TV events</li>
+          <li>Linked to our high speed WiFi</li>
+          <li>Flexible table arrangements</li>
+          <li>Microphone and amp</li>
+        </ul>
+        <p>
+          Over the years Roosters has been used for birthdays, anniversaries, wakes, receptions, business and
+          community meetings, Santa's grotto, gaming, quizzes, karaoke and festivals.
+        </p>
+        <h2>What it costs</h2>
+        <p>
+          For groups using the pub bar there is generally little or no charge. For small community groups and clubs
+          we also generally don't charge.
+        </p>
+      </div>
+      <Photo item={photo('roosters/03.jpg')} eager />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap split">
+      <div>
+        <h2>Catering</h2>
+        <p>
+          With advance notice we can arrange catering for any event, including buffets and grazing tables, with hot
+          food if required. Choose from the three buffet options on the buffet menu, or see the full menu on our
+          <a href="/ourfood">food page</a>.
+        </p>
+        <h2>Staying over?</h2>
+        <p>
+          Our <a href="/stay">Draymans Rest apartment</a> is next to Roosters, with more apartments 200 yards away, so
+          your guests can stay close by.
+        </p>
+      </div>
+      <PhotoGrid items={photos('roosters/06.jpg', 'roosters/04.jpg')} shape="tall" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Roosters in use</h2>
+      <PhotoGrid items={photos('roosters/02.jpg', 'roosters/05.jpg', 'roosters/03.jpg')} />
+    </div>
+  </section>
+
+  <section class="section band" id="enquire">
+    <div class="wrap narrow">
+      <h2>Planning an event?</h2>
+      <p>
+        We can provide the space, refreshments, resources, accommodation and even entertainment. Tell us about you and
+        your event and we will respond quickly to discuss the details, including room layout, timings, food,
+        entertainment and any other requirements.
+      </p>
+      {
+        DIARYPULSE_WIDGET_URL ? (
+          <>
+            <p class="muted">
+              The availability shown is provisional until your booking has been discussed and confirmed by The Cock.
+            </p>
+            <iframe id="enquiry-frame" class="embed" src={DIARYPULSE_WIDGET_URL} title="Roosters Events Room enquiry form" height="1100" scrolling="no" />
+          </>
+        ) : (
+          <div class="btn-row">
+            <a class="btn" href={mailto('Roosters Events Room enquiry')}>Email your enquiry</a>
+            <a class="btn btn-ghost" href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  // The DiaryPulse form tells us its height so the frame fits without scrolling.
+  window.addEventListener('message', function (e) {
+    var f = document.getElementById('enquiry-frame');
+    if (!f || e.source !== f.contentWindow) return;
+    var h = e.data && e.data.ppEnquiryHeight;
+    if (typeof h === 'number' && h > 200) f.style.height = Math.ceil(h) + 'px';
+  });
+</script>

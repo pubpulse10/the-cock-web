@@ -1,0 +1,26 @@
+# Old Wix addresses. Every one 301s to its nearest live page.
+/gallery                              /about-us              301
+/opportunity                          /about-us              301
+/your-event                           /roosters-events-room  301
+/open-mic                             /live-music            301
+/cockmember                           /rewards               301
+/copy-of-food                         /ourfood               301
+/comedy-night                         /events                301
+/thai-curry-night                     /events                301
+/burnsnight                           /events                301
+/cock-beer-festival                   /events                301
+/dereham-blues-festival               /events                301
+/dereham-sausage-and-cider-festival   /events                301
+/free-beer                            /                      301
+/freeteacoffee                        /                      301
+/home                                 /                      301
+
+# The Wix shop, events app and blog patterns.
+/product-page/christmas-carols-with-dogs  /events            301
+/product-page/*                       /                      301
+/category/tickets                     /events                301
+/category/comedy                      /events                301
+/category/*                           /                      301
+/event-details/*                      /events                301
+/blog/*                               /                      301
+/post/*                               /                      301

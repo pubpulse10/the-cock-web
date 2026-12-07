@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import EventCard from '../components/EventCard.astro';
+import { photo } from '../lib/photos';
+import { upcomingEvents } from '../lib/events';
+import { TABLE_BOOKING_URL, BUSINESS } from '../consts';
+
+// The slider shows the next events from the single events list.
+const events = upcomingEvents().slice(0, 10);
+---
+
+<Base path="/">
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Real ale freehouse · Dereham, Norfolk</p>
+        <h1>The Cock: a proper pub in Dereham</h1>
+        <p class="lead">
+          The Cock is known for its very traditional pub feel, its warmth and friendliness, and its excellent range of
+          real and craft ales, spirits and hot food.
+        </p>
+        <p>
+          We're committed to a full calendar of events: Sunday live music, pub quizzes, comedy, discos, darts, theme
+          nights and special events.
+        </p>
+        <p>
+          If you enjoy hot food, our Caribbean menu is served every day from lunchtime except Monday. We're also dog
+          friendly.
+        </p>
+        <p>Thank you to all of our customers, old and new, for your fantastic support!</p>
+        <div class="btn-row">
+          <a class="btn" href="/events">What's on</a>
+          <a class="btn btn-ghost" href={TABLE_BOOKING_URL} rel="noopener">Book a table</a>
+        </div>
+      </div>
+      <Photo item={photo('home/01.jpg')} eager />
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="coming-up">
+    <div class="wrap">
+      <h2 id="coming-up">Coming up at The Cock</h2>
+
+      <div class="slider" data-events="#no-events" hidden={events.length === 0}>
+        <div class="slider-nav">
+          <button type="button" data-dir="-1" aria-label="Previous events">&#8249;</button>
+          <button type="button" data-dir="1" aria-label="More events">&#8250;</button>
+        </div>
+        <ul class="slides">
+          {events.map((e, i) => (<li data-event-date={e.endDate ?? e.date}><a href="/events" style="text-decoration:none;color:inherit"><EventCard event={e} variant="slide" eager={i === 0} /></a></li>))}
+        </ul>
+      </div>
+
+      <div id="no-events" hidden={events.length > 0}>
+        <ul class="cards">
+          <li>
+            <div class="card">
+              <h3>Sunday live music</h3>
+              <p>Live music in the bar most Sunday afternoons, from 3pm. Check the diary for who's playing.</p>
+            </div>
+          </li>
+          <li>
+            <div class="card">
+              <h3>Wednesday fortnightly quiz</h3>
+              <p>Book your table at the bar or call <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p style="margin-top:1rem"><a href="/events">See the full events diary</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>More at The Cock</h2>
+      <ul class="cards cards-4">
+        <li><div class="card"><h3><a href="/ourfood">Food</a></h3><p>Caribbean street food from Love at First Bite, served from the kitchen hatch. Eat in or take away.</p></div></li>
+        <li><div class="card"><h3><a href="/roosters-events-room">Roosters Events Room</a></h3><p>A private room for 40, for celebrations, meetings and club nights.</p></div></li>
+        <li><div class="card"><h3><a href="/rewards">Cock Rewards</a></h3><p>Join our free loyalty card in under a minute and your first drink's on us.</p></div></li>
+        <li><div class="card"><h3><a href="/stay">Stay</a></h3><p>Draymans Rest, a self-catering apartment in our grounds, sleeps 4 plus 2.</p></div></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    var s = document.querySelector('.slides');
+    [].forEach.call(document.querySelectorAll('.slider-nav button'), function (b) {
+      b.addEventListener('click', function () {
+        s.scrollBy({ left: Number(b.getAttribute('data-dir')) * 440, behavior: 'smooth' });
+      });
+    });
+  })();
+</script>

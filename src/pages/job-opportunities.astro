@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { BUSINESS, mailto } from '../consts';
+---
+
+<Base path="/job-opportunities">
+  <section class="page-head">
+    <div class="wrap narrow">
+      <p class="eyebrow">Looking for work?</p>
+      <h1>Join the team at The Cock</h1>
+      <p class="lead">
+        The Cock is an award-winning traditional pub in Dereham, Norfolk. We employ a close-knit team dedicated to
+        providing a great social and safe environment, excellent customer service, superb beverages and live events.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap narrow">
+      <p>
+        We're always happy to hear from experienced bar staff who can genuinely work flexible hours, including
+        frequent nights and weekends.
+      </p>
+      <h2>Part time bar staff</h2>
+      <p>
+        We're always looking for part time bar staff who enjoy proper pub hospitality, keep standards high, and
+        understand that professionalism behind the bar really matters.
+      </p>
+      <p>You'll need:</p>
+      <ul class="ticks">
+        <li>Solid pub or bar experience (essential)</li>
+        <li>Confidence during busy service</li>
+        <li>Great people skills</li>
+        <li>Reliability for evening and weekend shifts</li>
+        <li>A team mindset</li>
+      </ul>
+      <p class="muted">Previous applicants need not apply.</p>
+    </div>
+  </section>
+
+  <section class="section band" id="apply">
+    <div class="wrap narrow">
+      <h2>How to apply</h2>
+      <p>Email us with:</p>
+      <ul class="ticks">
+        <li>your name, phone number and address</li>
+        <li>the position you're applying for, and when you're available from</li>
+        <li>a few lines about yourself and your previous pub experience</li>
+        <li>your CV, if you have one</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href={mailto('Job application: bar staff')}>Email your application</a>
+        <a class="btn btn-ghost" href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>

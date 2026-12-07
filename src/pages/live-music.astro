@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import { photo, photos } from '../lib/photos';
+import { BUSINESS, mailto } from '../consts';
+---
+
+<Base path="/live-music">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">In the bar and on the courtyard stage</p>
+      <h1>Live music at The Cock</h1>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap split">
+      <div>
+        <p class="lead">
+          The Cock has played host to some unforgettable live music. Our pub and our courtyard stage have welcomed
+          everything from foot-stomping bands to soulful solo sets.
+        </p>
+        <p>
+          You'll find live music in the bar most Sunday afternoons, with more bands on other nights through the year.
+          <a href="/events">See who's playing next</a>.
+        </p>
+        <h2 id="play">Want to play here?</h2>
+        <p>
+          Norfolk's music scene is thriving, and we're always looking for fresh talent to keep the good times
+          rolling: bands, duos, solo artists and anything in between.
+        </p>
+        <p>
+          If you've got the energy and talent to entertain a buzzing pub crowd, we'd love to hear from you. From
+          indie and bluegrass to Sunday blues, rock 'n' roll, soul, jazz and rhythm and blues: whatever your sound or
+          era, contact us and help us make your performance one to remember.
+        </p>
+        <p>Send us your name, a phone number, and a few lines about your act with links to your music.</p>
+        <div class="btn-row">
+          <a class="btn" href={mailto('Playing live at The Cock')}>Email us about playing</a>
+          <a class="btn btn-ghost" href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+        </div>
+      </div>
+      <Photo item={photo('music/02.jpg')} eager />
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Music at The Cock</h2>
+      <PhotoGrid items={photos('music/01.jpg', 'music/04.jpg', 'music/09.jpg', 'music/07.jpg')} />
+    </div>
+  </section>
+</Base>

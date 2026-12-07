@@ -1,0 +1,28 @@
+---
+// One responsive photo. Astro builds WebP at several widths from the master.
+import { Picture } from 'astro:assets';
+import type { PhotoItem } from '../lib/photos';
+
+interface Props {
+  item: PhotoItem;
+  /** CSS sizes attribute: how wide the photo is shown. */
+  sizes?: string;
+  /** true for the first photo on a page (loads at once, not lazily). */
+  eager?: boolean;
+  class?: string;
+}
+const { item, sizes = '(min-width: 900px) 540px, 100vw', eager = false, class: cls } = Astro.props;
+const widths = [400, 640, 900, 1200, 1600].filter((w) => w <= item.image.width);
+if (!widths.length) widths.push(item.image.width);
+---
+
+<Picture
+  src={item.image}
+  alt={item.alt}
+  widths={widths}
+  sizes={sizes}
+  formats={['webp']}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  class={cls}
+/>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { BUSINESS, OPENING, FOOD_HOURS, TABLE_BOOKING_URL, mailto } from '../consts';
+---
+
+<Base path="/contact">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">28 Norwich Street, Dereham</p>
+      <h1>Contact The Cock</h1>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap split">
+      <div>
+        <h2>Get in touch</h2>
+        <address>
+          {BUSINESS.fullName}<br />
+          {BUSINESS.street}<br />
+          {BUSINESS.town}, {BUSINESS.county} {BUSINESS.postcode}
+        </address>
+        <p>
+          Phone: <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a><br />
+          Email: <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+        </p>
+        <div class="btn-row">
+          <a class="btn" href={BUSINESS.mapsUrl} rel="noopener">Get directions</a>
+          <a class="btn btn-ghost" href={TABLE_BOOKING_URL} rel="noopener">Book a table</a>
+        </div>
+
+        <h2>Pub opening hours</h2>
+        <dl class="hours">
+          {OPENING.map((d) => (<><dt>{d.day}</dt><dd>{d.label}</dd></>))}
+        </dl>
+
+        <h2>Food service hours</h2>
+        <dl class="hours">
+          {FOOD_HOURS.map((d) => (<><dt>{d.day}</dt><dd>{d.label}</dd></>))}
+        </dl>
+      </div>
+      <div>
+        <iframe class="map" src={BUSINESS.mapsEmbed} title="Map showing The Cock, 28 Norwich Street, Dereham" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <ul class="cards" style="grid-template-columns:1fr;margin-top:1rem">
+          <li><div class="card"><h3>Hiring a room?</h3><p>Check availability for the <a href="/roosters-events-room#enquire">Roosters Events Room</a>.</p></div></li>
+          <li><div class="card"><h3>Want to play here?</h3><p>Bands and solo artists: <a href="/live-music#play">tell us about your act</a>.</p></div></li>
+          <li><div class="card"><h3>Looking for work?</h3><p>See our <a href="/job-opportunities">job opportunities</a>.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="mailing-list">
+    <div class="wrap narrow">
+      <h2>Stay in touch</h2>
+      <p>
+        We email occasional updates about new events and happenings to our subscribers, so you can keep bang up to
+        date. It's free, and you can unsubscribe at any time.
+      </p>
+      <p><a class="btn" href={mailto('Please add me to the mailing list')}>Join our mailing list</a></p>
+    </div>
+  </section>
+</Base>

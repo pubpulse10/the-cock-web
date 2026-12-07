@@ -1,0 +1,75 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import EventCard from '../components/EventCard.astro';
+import Photo from '../components/Photo.astro';
+import { photo } from '../lib/photos';
+import { upcomingEvents, eventJsonLd } from '../lib/events';
+import { BUSINESS, SITE_URL } from '../consts';
+
+const events = upcomingEvents();
+const jsonld = await Promise.all(
+  events.map(async (e) => {
+    const img = e.image ? await getImage({ src: e.image, width: Math.min(1200, e.image.width), format: 'jpg' }) : undefined;
+    return eventJsonLd(e, img ? SITE_URL + img.src : undefined);
+  }),
+);
+---
+
+<Base path="/events" jsonld={jsonld}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Events diary</p>
+      <h1>What's on at The Cock</h1>
+      <p class="lead">
+        Live music, quizzes, comedy nights, celebrations, discos, fancy dress and more. We also host customer
+        celebrations and meetings in our <a href="/roosters-events-room">Roosters Events Room</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="event-list" data-events="#no-events" hidden={events.length === 0}>
+        {events.map((e, i) => <EventCard event={e} eager={i === 0} />)}
+      </div>
+      <div id="no-events" class="card" hidden={events.length > 0}>
+        <h2>New dates are on their way</h2>
+        <p>
+          We're adding the next events now. In the meantime call us on
+          <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a> or ask at the bar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <h2>Regulars at The Cock</h2>
+      <div class="split">
+        <ul class="cards" style="grid-template-columns:1fr">
+          <li>
+            <div class="card">
+              <h3>Sunday live music</h3>
+              <p>Live music in the bar most Sunday afternoons, from 3pm. Check the diary for who's playing. <a href="/live-music">More about live music</a>.</p>
+            </div>
+          </li>
+          <li>
+            <div class="card">
+              <h3>Wednesday fortnightly quiz</h3>
+              <p>Book your table at the bar or call <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>.</p>
+            </div>
+          </li>
+        </ul>
+        <Photo item={photo('events/03.jpg')} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Looking back</h2>
+      <p>Every band, quiz, festival and party we've hosted since 2023 is in our <a href="/past-events">past events</a>.</p>
+    </div>
+  </section>
+</Base>

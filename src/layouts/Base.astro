@@ -1,0 +1,147 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SEO } from '../data/seo';
+import { BUSINESS, SITE_URL, LIVE, OPENING, TABLE_BOOKING_URL } from '../consts';
+import { photo } from '../lib/photos';
+
+interface Props {
+  /** The page's URL path, exactly as listed in data/seo.ts ('/', '/about-us' ...). */
+  path: string;
+  /** Override for pages that are not in seo.ts (404). */
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD for this page. */
+  jsonld?: object[];
+}
+const { path, jsonld = [], noindex = false } = Astro.props;
+const seo = SEO[path];
+const title = Astro.props.title ?? seo?.title;
+const description = Astro.props.description ?? seo?.description;
+const canonical = SITE_URL + (path === '/' ? '/' : path);
+
+const share = await getImage({ src: photo('about/01.jpg').image, width: 1200, height: 630, format: 'jpg' });
+const shareUrl = SITE_URL + share.src;
+
+const pub = {
+  '@context': 'https://schema.org',
+  '@type': 'BarOrPub',
+  '@id': `${SITE_URL}/#pub`,
+  name: BUSINESS.name,
+  alternateName: BUSINESS.fullName,
+  description: 'Traditional real ale freehouse in Dereham, Norfolk, with Caribbean food, live music and an events room.',
+  url: `${SITE_URL}/`,
+  image: shareUrl,
+  telephone: BUSINESS.phoneIntl,
+  email: BUSINESS.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BUSINESS.street,
+    addressLocality: BUSINESS.town,
+    addressRegion: BUSINESS.county,
+    postalCode: BUSINESS.postcode,
+    addressCountry: 'GB',
+  },
+  hasMap: BUSINESS.mapsUrl,
+  openingHoursSpecification: OPENING.map((d) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${d.day}`,
+    opens: d.open,
+    closes: d.close,
+  })),
+  servesCuisine: ['Caribbean', 'Pub food'],
+  acceptsReservations: TABLE_BOOKING_URL,
+  menu: `${SITE_URL}/ourfood`,
+  priceRange: '££',
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(!LIVE || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${BUSINESS.name}, ${BUSINESS.town}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareUrl} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#14110f" />
+    <slot name="head" />
+    {[pub, ...jsonld].map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <dialog class="lightbox" aria-label="Photo viewer">
+      <button class="lb-close" type="button" aria-label="Close">&times;</button>
+      <button class="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+      <button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>
+    </dialog>
+    <script is:inline>
+      (function () {
+        // Events drop off the day after they happen, even between rebuilds.
+        var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+        [].forEach.call(document.querySelectorAll('[data-event-date]'), function (el) {
+          if (el.getAttribute('data-event-date') < today) el.remove();
+        });
+        [].forEach.call(document.querySelectorAll('[data-events]'), function (list) {
+          if (!list.querySelector('[data-event-date]')) {
+            list.hidden = true;
+            var empty = document.querySelector(list.getAttribute('data-events'));
+            if (empty) empty.hidden = false;
+          }
+        });
+
+        var links = [].slice.call(document.querySelectorAll('a[data-lightbox]'));
+        var dlg = document.querySelector('dialog.lightbox');
+        if (!links.length || !dlg || !dlg.showModal) return;
+        var img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption'), at = 0;
+        function show(i) {
+          at = (i + links.length) % links.length;
+          var a = links[at], t = a.querySelector('img');
+          img.src = a.href;
+          img.alt = t ? t.alt : '';
+          cap.textContent = a.getAttribute('data-caption') || '';
+        }
+        links.forEach(function (a, i) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            show(i);
+            dlg.showModal();
+          });
+        });
+        dlg.querySelector('.lb-close').addEventListener('click', function () { dlg.close(); });
+        dlg.querySelector('.lb-prev').addEventListener('click', function () { show(at - 1); });
+        dlg.querySelector('.lb-next').addEventListener('click', function () { show(at + 1); });
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        dlg.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') show(at - 1);
+          if (e.key === 'ArrowRight') show(at + 1);
+        });
+      })();
+    </script>
+  </body>
+</html>

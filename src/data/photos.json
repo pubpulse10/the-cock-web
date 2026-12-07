@@ -1,0 +1,57 @@
+{
+  "brand/01.png": { "alt": "The Cock pub sign: a colourful painted cockerel" },
+  "brand/02.jpg": { "alt": "Food hygiene rating 5, very good" },
+  "brand/03.jpg": { "alt": "Cask Marque accredited: the sign of a great pint" },
+  "brand/04.png": { "alt": "Save British Pubs" },
+  "home/01.jpg": { "alt": "Casks of real ale racked on stillage at The Cock, Dereham" },
+  "about/01.jpg": { "alt": "The front of The Cock on Norwich Street, Dereham, with its painted cockerel sign" },
+
+  "food/01.jpg": { "alt": "Love at First Bite mains menu at The Cock, Dereham", "caption": "Mains" },
+  "food/02.jpg": { "alt": "Love at First Bite small plates, flat breads, loaded fries, desserts and kids meals menu", "caption": "Small plates, sides and more" },
+
+  "events/03.jpg": { "alt": "Quiz night at The Cock: Wednesday fortnightly quiz, book your table at the bar" },
+
+  "music/01.jpg": { "alt": "A band playing on the courtyard stage at The Cock, Dereham", "caption": "On the courtyard stage" },
+  "music/02.jpg": { "alt": "A five-piece band with banjo and double bass playing in the bar at The Cock", "caption": "A Sunday session in the bar" },
+  "music/04.jpg": { "alt": "A guitarist playing live at The Cock, Dereham", "caption": "Live in the bar" },
+  "music/07.jpg": { "alt": "A solo performer under stage lights in the bar at The Cock", "caption": "Evening music in the bar" },
+  "music/09.jpg": { "alt": "A singer playing percussion with a guitarist on the courtyard stage", "caption": "Courtyard stage" },
+
+  "rewards/01.png": { "alt": "QR code to join Cock Rewards" },
+  "roosters/02.jpg": { "alt": "Guests watching live sport on the 75-inch TV in the Roosters Events Room", "caption": "Live sport on the big screen" },
+  "roosters/03.jpg": { "alt": "A full audience at a comedy night in the Roosters Events Room", "caption": "Comedy night" },
+  "roosters/04.jpg": { "alt": "A grazing table of bread, cheese, meats and fruit laid out for an event", "caption": "Grazing table" },
+  "roosters/05.jpg": { "alt": "Rows of seated guests at an event in the Roosters Events Room", "caption": "Seated for 40" },
+  "roosters/06.jpg": { "alt": "Love at First Bite buffet menu: three buffet options priced per head", "caption": "Buffet menu" },
+
+  "stay/03.jpg": { "alt": "Living room of Draymans Rest apartment with sofa, armchairs and wall-mounted TV", "caption": "Living room" },
+  "stay/04.jpg": { "alt": "Double bedroom at Draymans Rest apartment, Dereham", "caption": "Double bedroom" },
+  "stay/05.jpg": { "alt": "Living room of Draymans Rest looking towards the windows", "caption": "Living room" },
+  "stay/06.jpg": { "alt": "Bedroom with a single bed, chest of drawers and TV at Draymans Rest", "caption": "Bedroom" },
+  "stay/07.jpg": { "alt": "Fully equipped kitchen with cooker, washing machine and fridge freezer", "caption": "Kitchen" },
+  "stay/08.jpg": { "alt": "Single bedroom at Draymans Rest apartment", "caption": "Single bedroom" },
+  "stay/09.jpg": { "alt": "Bathroom with bath, electric shower, basin and toilet", "caption": "Bathroom" },
+  "stay/10.jpg": { "alt": "Kitchen and dining area of Draymans Rest seen from the stairs", "caption": "Kitchen and dining area" },
+  "stay/11.jpg": { "alt": "Floor plan of Draymans Rest apartment", "caption": "Floor plan" },
+  "stay/02.jpg": { "alt": "Glendower House in Dereham with cherry blossom in the front garden" },
+  "stay/13.jpg": { "alt": "The ivy-covered courtyard at Glendower Guest Apartments, Dereham" },
+
+  "terms/01.jpg": { "alt": "A draught pints loyalty card: buy 6 draft pints and get one free" },
+
+  "gallery/01.jpg": { "alt": "A long table of guests in Union Jack hats at the Coronation street party at The Cock", "caption": "Coronation street party, May 2023" },
+  "gallery/02.jpg": { "alt": "Guests at the Coronation street party taking photos across a table of afternoon tea", "caption": "Coronation celebrations, May 2023" },
+  "gallery/03.jpg": { "alt": "The Cock decorated with bunting for the Coronation", "caption": "Dressed for the Coronation" },
+  "gallery/04.jpg": { "alt": "Two guests enjoying a Coronation cuppa in the bar", "caption": "A Coronation cuppa" },
+  "gallery/05.jpg": { "alt": "Three guests in pirate costume at the Gin and Rum Festival", "caption": "Pirate night, Gin and Rum Festival, May 2023" },
+  "gallery/06.jpg": { "alt": "The festival bar lined with gins and rums under bunting", "caption": "Gin and Rum Festival, May 2023" },
+  "gallery/07.jpg": { "alt": "A CAMRA award certificate being presented in the bar at The Cock", "caption": "CAMRA award presentation" },
+  "gallery/08.jpg": { "alt": "The team at The Cock holding a CAMRA award certificate", "caption": "CAMRA award" },
+  "gallery/09.jpg": { "alt": "The bar team behind the hand pumps with a CAMRA award certificate", "caption": "The team behind the pumps" },
+  "gallery/10.jpg": { "alt": "The team outside The Cock under the pub sign with an award certificate", "caption": "Award winners" },
+  "gallery/11.jpg": { "alt": "Framed awards being presented outside The Cock", "caption": "Award presentation" },
+  "gallery/12.jpg": { "alt": "A vintage three-wheeler car parked outside The Cock on Norwich Street", "caption": "Vintage car outside a vintage pub" },
+  "gallery/13.jpg": { "alt": "A crowd raising glasses in the street beneath the pub sign", "caption": "Raising a glass outside The Cock" },
+  "gallery/14.jpg": { "alt": "A presentation of flowers beneath the pub sign at The Cock", "caption": "Under the sign" },
+  "gallery/15.jpg": { "alt": "Guests in Halloween fancy dress at the bar", "caption": "Halloween winners" },
+  "gallery/16.jpg": { "alt": "A band playing under stage lights in the bar at The Cock", "caption": "Live music in the bar" }
+}

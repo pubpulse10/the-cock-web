@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { photo } from '../lib/photos';
+---
+
+<Base path="/terms">
+  <section class="page-head">
+    <div class="wrap narrow">
+      <p class="eyebrow">The boring stuff</p>
+      <h1>Terms and offers</h1>
+      <p class="lead">
+        From time to time we have or do things that need a bit of background info, so get some matchsticks to hold
+        your eyelids open and read on...
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap split split-wide-text">
+      <div>
+        <h2 id="loyalty-card">Draught pints loyalty card</h2>
+        <p>
+          During the year we run two or three 'buy 6 get one free' promotions for our draught pints. Customers buying
+          draught pints from any of our 10 cask and keg pumps receive a stamp on their loyalty card. Once a card has
+          6 stamps you can 'spend' that completed card on a free pint at any time during the month of the promotion.
+        </p>
+        <p>
+          Some customers use their full cards immediately; others save them up and use them on a particular day. When
+          you 'spend' your card we add the 7th stamp, take the card from you and give you a new one to start over.
+        </p>
+        <ul class="ticks">
+          <li>
+            This is a stand-alone promotion. Loyalty cards cannot be used in conjunction with any other promotion,
+            including, but not restricted to, Happy Hour and Blue Light discount.
+          </li>
+          <li>
+            The promotion runs for a specified calendar month and all cards die at 00.01am on the 1st of the following
+            month, so any stamps gained before then cannot be used.
+          </li>
+          <li>The promotion works on pints, not half pints. Only beer consumed on the premises qualifies: it does not apply to take-outs.</li>
+          <li>Cards can only be used during our published opening hours.</li>
+          <li>Cards can be requested at the bar.</li>
+        </ul>
+      </div>
+      <Photo item={photo('terms/01.jpg')} sizes="(min-width: 900px) 420px, 100vw" />
+    </div>
+  </section>
+
+</Base>

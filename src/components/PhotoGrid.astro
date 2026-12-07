@@ -1,0 +1,29 @@
+---
+// A grid of photos. Clicking one opens it full size in the lightbox.
+import { getImage } from 'astro:assets';
+import Photo from './Photo.astro';
+import type { PhotoItem } from '../lib/photos';
+
+interface Props {
+  items: PhotoItem[];
+  /** 'tall' keeps portrait images (menus, posters) uncropped. */
+  shape?: 'square' | 'tall';
+}
+const { items, shape = 'square' } = Astro.props;
+const full = await Promise.all(
+  items.map((i) => getImage({ src: i.image, width: Math.min(1600, i.image.width), format: 'webp' })),
+);
+---
+
+<ul class:list={['photo-grid', shape === 'tall' && 'photo-grid-tall']}>
+  {
+    items.map((item, n) => (
+      <li>
+        <a href={full[n].src} data-lightbox data-caption={item.caption ?? ''}>
+          <Photo item={item} sizes="(min-width: 900px) 360px, 50vw" />
+        </a>
+        {item.caption && <span class="photo-caption">{item.caption}</span>}
+      </li>
+    ))
+  }
+</ul>
