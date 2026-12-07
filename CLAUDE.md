@@ -11,13 +11,19 @@ Explain what changed in plain English.
 
 ## Status (update this as it changes)
 
-- **Built locally on 2026-12-07. NOT deployed, NOT in git, no GitHub repo and
-  no Cloudflare Pages project yet.** The live site is still Wix.
-- Checked locally on 2026-12-07 (`npm run build`, `npm run check:links`,
-  `astro preview`): all 12 pages return 200 with one H1 each; titles,
-  descriptions, canonicals, internal links, images and the sitemap all pass;
-  no sideways scroll at phone width. The `_redirects` rules have NOT been
-  exercised yet (they need Cloudflare, or `npx wrangler pages dev dist`).
+- **Built locally on 2026-12-07 and committed to a local git repo (branch
+  `main`). NOT pushed and NOT deployed**: there is no GitHub repo and no
+  Cloudflare Pages project yet. The live site is still Wix.
+- Staging setup was attempted on 2026-12-07 and stopped: GitHub needs the
+  owner to sign in in the browser pane (no `gh` CLI on this PC; plain
+  `git push` does work through the credential manager once a repo exists),
+  and Cloudflare was unreachable from the session both in the browser pane
+  and through `wrangler` ("fetch failed").
+- Checked locally on 2026-12-07 with Cloudflare's emulator
+  (`npx wrangler pages dev dist`): all 12 pages plus sitemap and robots
+  return 200 with no redirect; `/about-us/` 308s to `/about-us`; every rule
+  in `_redirects` returns 301 to the right page; unknown URLs 404; the
+  staging noindex header is present. `npm run check:links` passes.
 - **DNS for the-cock.co.uk is hosted at Wix** (`ns12/ns13.wixdns.net`) and
   email is Google (`aspmx.l.google.com`). Same trap as Glendower: Wix must
   NOT be cancelled until DNS has been moved off it. Never touch MX records.
