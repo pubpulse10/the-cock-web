@@ -120,8 +120,8 @@ file itself. If a page is ever removed, add a 301 for it.
 - The DiaryPulse address lives in ONE place, `src/data/diarypulse.json`
   (`widgetUrl` = the "Direct link" from DiaryPulse > Settings > Enquiry
   widget). It drives both the Roosters enquiry form and the events feed.
-  **It is still empty**, so the site runs on `events.json` alone until the
-  owner supplies the link.
+  Set 2026-12-07 to The Cock's own link; the feed had no published events
+  that day (nothing ticked in DiaryPulse yet).
 - If the feed cannot be read, a Cloudflare build fails on purpose (the live
   site keeps its events); a local build warns and uses the last copy.
 - The site only changes when it rebuilds. DiaryPulse triggers that through a
