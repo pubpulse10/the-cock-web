@@ -11,14 +11,24 @@ Explain what changed in plain English.
 
 ## Status (update this as it changes)
 
-- **Built locally on 2026-12-07 and committed to a local git repo (branch
-  `main`). NOT pushed and NOT deployed**: there is no GitHub repo and no
-  Cloudflare Pages project yet. The live site is still Wix.
-- Staging setup was attempted on 2026-12-07 and stopped: GitHub needs the
-  owner to sign in in the browser pane (no `gh` CLI on this PC; plain
-  `git push` does work through the credential manager once a repo exists),
-  and Cloudflare was unreachable from the session both in the browser pane
-  and through `wrangler` ("fetch failed").
+- **On staging since 2026-12-07: https://the-cock-web.pages.dev** (noindex).
+  NOT live: www.the-cock.co.uk is still the Wix site.
+- **Code:** private GitHub repo **`pubpulse10/the-cock-web`**, branch `main`
+  (commit straight to main). Cloudflare Pages project `the-cock-web`,
+  Git-connected (the owner created it in his own browser via Create
+  application > From Git repository > "Continue to Pages"; the default route
+  there now makes a Worker, which is wrong for this site). Production branch
+  `main`, build `npm run build`, output `dist`, preset None, no environment
+  variables, so every build is a noindex staging build. Every push redeploys.
+- **Checked on staging on 2026-12-07:** all 12 pages plus sitemap and robots
+  return 200; `/about-us/` 308s to `/about-us`; all 20 old-URL tests 301 to
+  the right page; unknown URLs 404; the noindex header and meta tag are
+  present; `/events` carries 23 Event entries. Not yet done on staging:
+  PageSpeed, and a look on a real phone.
+- This PC cannot reach the Cloudflare dashboard from Claude's browser pane or
+  through `wrangler` (API calls fail), and there is no `gh` CLI. Dashboard and
+  GitHub-website steps are done by the owner in his own Chrome with
+  click-by-click instructions; `git push` and `curl` to pages.dev work.
 - Checked locally on 2026-12-07 with Cloudflare's emulator
   (`npx wrangler pages dev dist`): all 12 pages plus sitemap and robots
   return 200 with no redirect; `/about-us/` 308s to `/about-us`; every rule
@@ -170,9 +180,7 @@ A static site has nowhere to post a form, so:
 
 2. Owner: the DiaryPulse enquiry widget link; Search Console access; the Wix
    renewal date.
-3. Git repo (`pubpulse10/the-cock-web`, private) and a Cloudflare Pages
-   project, staging on `*.pages.dev` first. Needs the owner's go-ahead.
-4. On staging: test every `_redirects` rule, PageSpeed, phone/tablet/desktop.
+3. On staging: PageSpeed, and the owner's own look through on his phone.
 5. Go-live: `SITE_LIVE=true`, custom domain, change the `www` CNAME in Wix's
    DNS manager (record the full zone first, as was done for Glendower).
 6. Move DNS off Wix BEFORE Wix is cancelled. Never change the Google MX
