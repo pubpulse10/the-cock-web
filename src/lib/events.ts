@@ -122,7 +122,9 @@ const ukOffset = (iso: string) => {
   const part = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', timeZoneName: 'shortOffset' })
     .formatToParts(new Date(iso + 'T12:00:00Z'))
     .find((p) => p.type === 'timeZoneName')!.value;
-  return part === 'GMT' ? '+00:00' : '+01:00';
+  // Summer reads "GMT+1"; winter reads "GMT" or "UTC" depending on the Node
+  // version (Cloudflare's build said "UTC", which used to be taken as summer).
+  return part.includes('+1') ? '+01:00' : '+00:00';
 };
 
 export const eventJsonLd = (e: PubEvent, imageUrl?: string) => ({
