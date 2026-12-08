@@ -26,6 +26,7 @@ const APPLY_TO = 'enquire@the-cock.co.uk';
 const SENDER_EMAIL = 'info@pubpulse.co.uk';
 const CV_MAX_BYTES = 5 * 1024 * 1024;
 const CV_TYPES = ['pdf', 'doc', 'docx', 'odt', 'rtf', 'txt', 'jpg', 'jpeg', 'png'];
+const GENDERS = ['Male', 'Female'];
 const HOURS = ['Part time', 'Full time', 'Either'];
 const ROLES = ['Pub manager', 'Part time bar staff', 'Full time bar staff', 'Cook'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -81,7 +82,8 @@ export async function onRequestPost({ request, env }) {
     town: line(form, 'town', 100),
     county: line(form, 'county', 100),
     postcode: line(form, 'postcode', 12),
-    over18: line(form, 'over18', 3),
+    dob: line(form, 'dob', 10),
+    gender: line(form, 'gender', 10),
     hours: line(form, 'hours', 20),
     from: line(form, 'available_from', 10),
     role: line(form, 'role', 40),
@@ -92,7 +94,9 @@ export async function onRequestPost({ request, env }) {
   if (!a.name) problems.push('your name');
   if (!EMAIL_RE.test(a.email)) problems.push('a valid email address');
   if (!a.phone) problems.push('your phone number');
-  if (!['Yes', 'No'].includes(a.over18)) problems.push('whether you are 18 or over');
+  const dobTime = /^\d{4}-\d{2}-\d{2}$/.test(a.dob) ? Date.parse(a.dob + 'T00:00:00Z') : NaN;
+  if (!(dobTime > Date.parse('1900-01-01T00:00:00Z') && dobTime < Date.now())) problems.push('your date of birth');
+  if (a.gender && !GENDERS.includes(a.gender)) problems.push('a gender from the list');
   if (!HOURS.includes(a.hours)) problems.push('the hours you want');
   if (a.role && !ROLES.includes(a.role)) problems.push('a position from the list');
   if (a.from && !/^\d{4}-\d{2}-\d{2}$/.test(a.from)) problems.push('a valid "available from" date');
@@ -129,7 +133,8 @@ export async function onRequestPost({ request, env }) {
     ['Email', a.email],
     ['Phone', a.phone],
     ['Address', address || 'Not given'],
-    ['18 or over', a.over18],
+    ['Date of birth', ukDate(a.dob)],
+    ['Gender', a.gender || 'Not given'],
     ['Hours wanted', a.hours],
     ['Available from', a.from ? ukDate(a.from) : 'Not given'],
     ['Best suited for', a.role || 'Not given'],

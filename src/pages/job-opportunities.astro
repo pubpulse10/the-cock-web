@@ -39,9 +39,9 @@ import { BUSINESS, mailto } from '../consts';
   </section>
 
   {/* The application form. It posts to functions/api/apply.js, which emails
-       the pub. Rebuilt from the old Wix form (owner, 8 December 2026) with two
-       changes: "Are you 18 or over?" instead of date of birth, and no gender
-       question, because neither should be asked on a UK job application. */}
+       the pub. Rebuilt from the old Wix form (owner, 8 December 2026). Date of
+       birth (required) and gender (optional) are on it because the owner asked
+       for them to stay, having been told the discrimination risk. */}
   <section class="section band" id="apply">
     <div class="wrap narrow">
       <h2>Application form</h2>
@@ -65,6 +65,16 @@ import { BUSINESS, mailto } from '../consts';
             <label class="f">Phone <span class="req">*</span>
               <input type="tel" name="phone" autocomplete="tel" required maxlength="40" />
             </label>
+            <label class="f">Date of birth <span class="req">*</span>
+              <input type="date" name="dob" autocomplete="bday" required min="1900-01-01" />
+            </label>
+            <div class="f">
+              <span id="gender-label">Gender</span>
+              <div class="f-choices" role="radiogroup" aria-labelledby="gender-label">
+                <label><input type="radio" name="gender" value="Male" /> Male</label>
+                <label><input type="radio" name="gender" value="Female" /> Female</label>
+              </div>
+            </div>
             <label class="f">Street address
               <input type="text" name="address1" autocomplete="address-line1" maxlength="200" />
             </label>
@@ -80,13 +90,6 @@ import { BUSINESS, mailto } from '../consts';
             <label class="f">Postcode
               <input type="text" name="postcode" autocomplete="postal-code" maxlength="12" />
             </label>
-            <div class="f">
-              <span id="over18-label">Are you 18 or over? <span class="req">*</span></span>
-              <div class="f-choices" role="radiogroup" aria-labelledby="over18-label">
-                <label><input type="radio" name="over18" value="Yes" required /> Yes</label>
-                <label><input type="radio" name="over18" value="No" /> No</label>
-              </div>
-            </div>
           </div>
         </fieldset>
 

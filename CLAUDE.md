@@ -179,9 +179,9 @@ A static site has nowhere to post a form, so:
   project (Production), set by the owner, never in the repo or chat**; without
   it the form says "not switched on yet, please email us" and the email link
   below it still works. Spam: hidden box, 3-second minimum, same-site check;
-  no CAPTCHA. Two deliberate changes from the Wix form: "Are you 18 or over?"
-  replaces date of birth, and gender is not asked (neither belongs on a UK job
-  application). Astro cannot run the function locally; test it with
+  no CAPTCHA. Date of birth (required) and gender (optional, Male/Female) are
+  on the form as they were on Wix: the owner was told the discrimination risk
+  and chose to keep them (2026-12-08), so do not remove them unasked. Astro cannot run the function locally; test it with
   wrangler or by calling `onRequestPost` from Node with a fake `fetch`.
 - **Band enquiries, mailing list**: email links (`mailto()` in
   `src/consts.ts`). The old ShoutOut mailing list sign-up was not recreated.
