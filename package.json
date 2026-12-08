@@ -7,7 +7,7 @@
     "sync:events": "node scripts/sync-events.mjs",
     "predev": "node scripts/sync-events.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/sync-events.mjs",
+    "prebuild": "node scripts/sync-events.mjs && node scripts/brevo-keepalive.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check:links": "node scripts/check-links.mjs"
