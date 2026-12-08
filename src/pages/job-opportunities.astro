@@ -38,20 +38,163 @@ import { BUSINESS, mailto } from '../consts';
     </div>
   </section>
 
+  {/* The application form. It posts to functions/api/apply.js, which emails
+       the pub. Rebuilt from the old Wix form (owner, 8 December 2026) with two
+       changes: "Are you 18 or over?" instead of date of birth, and no gender
+       question, because neither should be asked on a UK job application. */}
   <section class="section band" id="apply">
     <div class="wrap narrow">
-      <h2>How to apply</h2>
-      <p>Email us with:</p>
-      <ul class="ticks">
-        <li>your name, phone number and address</li>
-        <li>the position you're applying for, and when you're available from</li>
-        <li>a few lines about yourself and your previous pub experience</li>
-        <li>your CV, if you have one</li>
-      </ul>
-      <div class="btn-row">
-        <a class="btn" href={mailto('Job application: bar staff')}>Email your application</a>
-        <a class="btn btn-ghost" href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+      <h2>Application form</h2>
+      <p class="muted">Boxes marked <span class="req">*</span> are needed. Everything else helps us but is up to you.</p>
+
+      <form class="apply-form" id="apply-form" method="post" action="/api/apply" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="started" id="apply-started" value="" />
+        <div class="hp" aria-hidden="true">
+          <label>Leave this box empty <input type="text" name="hp_field" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <fieldset>
+          <legend>About you</legend>
+          <div class="f-grid">
+            <label class="f f-wide">Your name <span class="req">*</span>
+              <input type="text" name="name" autocomplete="name" required maxlength="120" />
+            </label>
+            <label class="f">Email <span class="req">*</span>
+              <input type="email" name="email" autocomplete="email" required maxlength="200" />
+            </label>
+            <label class="f">Phone <span class="req">*</span>
+              <input type="tel" name="phone" autocomplete="tel" required maxlength="40" />
+            </label>
+            <label class="f">Street address
+              <input type="text" name="address1" autocomplete="address-line1" maxlength="200" />
+            </label>
+            <label class="f">Street address line 2
+              <input type="text" name="address2" autocomplete="address-line2" maxlength="200" />
+            </label>
+            <label class="f">Town / city
+              <input type="text" name="town" autocomplete="address-level2" maxlength="100" />
+            </label>
+            <label class="f">County
+              <input type="text" name="county" autocomplete="address-level1" maxlength="100" />
+            </label>
+            <label class="f">Postcode
+              <input type="text" name="postcode" autocomplete="postal-code" maxlength="12" />
+            </label>
+            <div class="f">
+              <span id="over18-label">Are you 18 or over? <span class="req">*</span></span>
+              <div class="f-choices" role="radiogroup" aria-labelledby="over18-label">
+                <label><input type="radio" name="over18" value="Yes" required /> Yes</label>
+                <label><input type="radio" name="over18" value="No" /> No</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>The job</legend>
+          <div class="f-grid">
+            <label class="f">Hours you want <span class="req">*</span>
+              <select name="hours" required>
+                <option value="Part time">Part time</option>
+                <option value="Full time">Full time</option>
+                <option value="Either">Either</option>
+              </select>
+            </label>
+            <label class="f">Available from
+              <input type="date" name="available_from" />
+            </label>
+            <div class="f f-wide">
+              <span id="role-label">Position you feel best suited for</span>
+              <div class="f-choices" role="radiogroup" aria-labelledby="role-label">
+                <label><input type="radio" name="role" value="Pub manager" /> Pub manager</label>
+                <label><input type="radio" name="role" value="Part time bar staff" /> Part time bar staff</label>
+                <label><input type="radio" name="role" value="Full time bar staff" /> Full time bar staff</label>
+                <label><input type="radio" name="role" value="Cook" /> Cook</label>
+              </div>
+            </div>
+            <label class="f f-wide">Tell us about yourself and your previous pub experience
+              <textarea name="about" rows="6" maxlength="5000"></textarea>
+            </label>
+            <label class="f f-wide">If you have a CV, upload it here
+              <input type="file" name="cv" id="apply-cv" accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.jpg,.jpeg,.png" />
+              <span class="f-hint">PDF, Word document, text file or photo, under 5 MB.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="f-consent">
+          <input type="checkbox" name="consent" value="1" required />
+          <span>The Cock may use these details to consider my application and contact me about it. <span class="req">*</span></span>
+        </label>
+        <p class="f-hint">
+          Your application is emailed to the pub and used only for recruitment. We don't add you to any mailing list.
+        </p>
+
+        <p class="f-status" id="apply-status" role="status" aria-live="polite"></p>
+        <div class="btn-row">
+          <button class="btn" type="submit" id="apply-send">Send application</button>
+        </div>
+      </form>
+
+      <div class="apply-done" id="apply-done" hidden>
+        <h3>Thank you, your application has been sent</h3>
+        <p>We read every application. If your experience fits what we need, we'll be in touch by phone or email.</p>
       </div>
+
+      <p class="muted apply-alt">
+        Prefer email or the phone? <a href={mailto('Job application: bar staff')}>Email your application</a> or call
+        <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>.
+      </p>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('apply-form');
+      if (!form) return;
+      var status = document.getElementById('apply-status');
+      var send = document.getElementById('apply-send');
+      var done = document.getElementById('apply-done');
+      document.getElementById('apply-started').value = String(Date.now());
+
+      function say(text, bad) {
+        status.textContent = text;
+        status.className = 'f-status' + (bad ? ' is-bad' : '');
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!form.checkValidity()) {
+          say('Please fill in the boxes marked * and tick the box at the bottom.', true);
+          form.reportValidity();
+          return;
+        }
+        var cv = document.getElementById('apply-cv').files[0];
+        if (cv && cv.size > 5 * 1024 * 1024) {
+          say('Your CV is too large. Please keep it under 5 MB.', true);
+          return;
+        }
+        send.disabled = true;
+        say('Sending your application…');
+        fetch(form.action, { method: 'POST', body: new FormData(form) })
+          .then(function (r) {
+            return r.json().then(function (data) { return { ok: r.ok && data.ok, data: data }; });
+          })
+          .then(function (res) {
+            if (res.ok) {
+              form.hidden = true;
+              done.hidden = false;
+              done.scrollIntoView({ block: 'center' });
+              return;
+            }
+            send.disabled = false;
+            say((res.data && res.data.error) || 'We could not send your application. Please email us instead.', true);
+          })
+          .catch(function () {
+            send.disabled = false;
+            say('We could not send your application just now. Please try again, or email us instead.', true);
+          });
+      });
+    })();
+  </script>
 </Base>

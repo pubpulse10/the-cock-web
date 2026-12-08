@@ -170,10 +170,22 @@ A static site has nowhere to post a form, so:
   link" from DiaryPulse > Settings > Enquiry widget. Until then the page shows
   email and phone buttons. The widget posts its height as
   `{ ppEnquiryHeight }`, which the page uses to size the frame.
-- **Band enquiries, job applications, mailing list**: email links
-  (`mailto()` in `src/consts.ts`). The Wix forms (including CV upload and the
-  old ShoutOut mailing list sign-up) were not recreated. A Brevo sign-up form
-  could replace the mailing-list link later.
+- **Job application form** (added 2026-12-08, owner asked for the old Wix
+  form back): on `/job-opportunities`, posts to the Pages Function
+  `functions/api/apply.js`, which emails the application (CV attached, up to
+  5 MB) to `enquire@the-cock.co.uk` through Brevo. Nothing is stored. Sent
+  FROM `info@pubpulse.co.uk` (the domain Brevo has authenticated) with the
+  applicant as Reply-To. **Needs the secret `BREVO_API_KEY` in the Pages
+  project (Production), set by the owner, never in the repo or chat**; without
+  it the form says "not switched on yet, please email us" and the email link
+  below it still works. Spam: hidden box, 3-second minimum, same-site check;
+  no CAPTCHA. Two deliberate changes from the Wix form: "Are you 18 or over?"
+  replaces date of birth, and gender is not asked (neither belongs on a UK job
+  application). Astro cannot run the function locally; test it with
+  wrangler or by calling `onRequestPost` from Node with a fake `fetch`.
+- **Band enquiries, mailing list**: email links (`mailto()` in
+  `src/consts.ts`). The old ShoutOut mailing list sign-up was not recreated.
+  A Brevo sign-up form could replace the mailing-list link later.
 - **Table bookings**: link to the kitchen's own page (`TABLE_BOOKING_URL`).
 
 ## SEO rules

@@ -219,3 +219,38 @@ a:hover { color: #ffd08a; }
 @media (min-width: 700px) { .powered { grid-template-columns: auto 1fr; } }
 .footer-base { padding-block: 1.2rem; color: var(--muted); font-size: 0.85rem; }
 .footer-base p { margin: 0; }
+
+/* Job application form (/job-opportunities). Boxed groups, two columns from
+   tablet width up, one column on a phone. */
+.apply-form fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 0.9rem 1rem 0.4rem; margin: 0 0 1rem; min-width: 0; }
+.apply-form legend { font-family: var(--serif); color: var(--gold); font-size: 1.15rem; padding: 0 0.4rem; }
+.f-grid { display: grid; gap: 0.2rem 1rem; }
+.f { display: block; font-size: 0.95rem; color: var(--muted); margin-bottom: 0.7rem; min-width: 0; }
+.f input[type='text'], .f input[type='email'], .f input[type='tel'], .f input[type='date'], .f select, .f textarea {
+  display: block; width: 100%; margin-top: 0.25rem; padding: 0.55rem 0.7rem; font: inherit; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+}
+.f textarea { resize: vertical; min-height: 7rem; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+.f input[type='file'] { display: block; margin-top: 0.35rem; max-width: 100%; color: var(--muted); font: inherit; font-size: 0.9rem; }
+.f input[type='file']::file-selector-button {
+  font: inherit; font-weight: 600; margin-right: 0.7rem; padding: 0.45rem 1rem; cursor: pointer;
+  border-radius: 999px; border: 2px solid var(--gold); background: transparent; color: var(--gold);
+}
+.f-choices { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; margin-top: 0.4rem; color: var(--ink); }
+.f-choices label, .f-consent { display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; }
+.f-choices input, .f-consent input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--gold); flex-shrink: 0; }
+.f-consent { margin-bottom: 0.4rem; }
+.f-hint { display: block; font-size: 0.85rem; color: var(--muted); margin: 0.3rem 0 0.8rem; }
+.req { color: var(--red); font-weight: 700; }
+.f-status { min-height: 1.4rem; margin: 0 0 0.6rem; color: var(--muted); }
+.f-status.is-bad { color: #ff9c8a; font-weight: 600; }
+.apply-form button.btn { cursor: pointer; font: inherit; font-weight: 600; }
+.apply-form button.btn:disabled { opacity: 0.6; cursor: progress; }
+.apply-done { border: 1px solid var(--gold); border-radius: var(--radius); background: var(--bg); padding: 1.1rem 1.2rem 0.4rem; margin-bottom: 1rem; }
+.apply-alt { margin-top: 0.5rem; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (min-width: 640px) {
+  .f-grid { grid-template-columns: 1fr 1fr; }
+  .f-wide { grid-column: 1 / -1; }
+}
