@@ -11,6 +11,19 @@ Explain what changed in plain English.
 
 ## Status (update this as it changes)
 
+- **GO-LIVE IN PROGRESS (owner said "go live" on 2026-12-08).** Done by
+  Claude: the build is now the LIVE build (`src/data/site.json` `"live": true`,
+  commit 0f92265; no Cloudflare environment variable is used). PageSpeed on
+  staging, mobile home page: Performance 100, Accessibility 100, Best
+  Practices 100. Still for the owner, in his own Chrome: (1) Cloudflare Pages
+  project `the-cock-web` > Custom domains > add `www.the-cock.co.uk`;
+  (2) screenshot the whole Wix DNS page, then change ONLY the `www` CNAME
+  from `cdn3.wixdns.net` to `the-cock-web.pages.dev`. Roll back = put that
+  CNAME back. Public DNS recorded that day: NS ns12/ns13.wixdns.net; apex A
+  185.230.63.107 / .186 / .171 (Wix, 301s to www); MX Google (aspmx...);
+  TXT SPF `v=spf1 include:_spf.google.com ~all` and a google-site-verification.
+  The owner will correct the three odd diary entries after go-live.
+
 - **On staging since 2026-12-07: https://the-cock-web.pages.dev** (noindex).
   NOT live: www.the-cock.co.uk is still the Wix site.
 - **Code:** private GitHub repo **`pubpulse10/the-cock-web`**, branch `main`
@@ -157,8 +170,9 @@ A static site has nowhere to post a form, so:
   adds one `Event` per upcoming event.
 - Canonicals point at `https://www.the-cock.co.uk/...` (www is the main
   address; the bare domain redirects to it).
-- A build is **staging unless `SITE_LIVE=true`**: staging adds noindex to
-  every page and header. Set it on Cloudflare only at go-live.
+- A build is **live when `src/data/site.json` says `"live": true`** (set at
+  go-live, 2026-12-08). `SITE_LIVE=false` in the environment forces a noindex
+  staging build. The pages.dev address is always noindexed by header.
 
 ## Content rules
 
