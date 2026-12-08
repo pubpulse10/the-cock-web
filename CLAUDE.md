@@ -11,21 +11,37 @@ Explain what changed in plain English.
 
 ## Status (update this as it changes)
 
-- **GO-LIVE IN PROGRESS (owner said "go live" on 2026-12-08).** Done by
-  Claude: the build is now the LIVE build (`src/data/site.json` `"live": true`,
-  commit 0f92265; no Cloudflare environment variable is used). PageSpeed on
-  staging, mobile home page: Performance 100, Accessibility 100, Best
-  Practices 100. Still for the owner, in his own Chrome: (1) Cloudflare Pages
-  project `the-cock-web` > Custom domains > add `www.the-cock.co.uk`;
-  (2) screenshot the whole Wix DNS page, then change ONLY the `www` CNAME
-  from `cdn3.wixdns.net` to `the-cock-web.pages.dev`. Roll back = put that
-  CNAME back. Public DNS recorded that day: NS ns12/ns13.wixdns.net; apex A
-  185.230.63.107 / .186 / .171 (Wix, 301s to www); MX Google (aspmx...);
-  TXT SPF `v=spf1 include:_spf.google.com ~all` and a google-site-verification.
-  The owner will correct the three odd diary entries after go-live.
-
-- **On staging since 2026-12-07: https://the-cock-web.pages.dev** (noindex).
-  NOT live: www.the-cock.co.uk is still the Wix site.
+- **LIVE since 2026-12-08 at https://www.the-cock.co.uk** (owner said "go
+  live"). What was changed: (1) the build became the live build
+  (`src/data/site.json` `"live": true`, commit 0f92265; no Cloudflare
+  environment variable is used); (2) the owner added `www.the-cock.co.uk` as a
+  custom domain on the Pages project (CNAME setup, NOT a DNS transfer);
+  (3) in Wix's DNS manager the `www` CNAME was changed from `cdn3.wixdns.net`
+  to `the-cock-web.pages.dev`. That is the ONLY DNS record changed.
+  **Roll back** = put that CNAME back to `cdn3.wixdns.net` (TTL 1 hour); the
+  Wix site is still published.
+- Checked on the live address that day: all 12 pages, sitemap and robots 200;
+  no noindex header or meta; canonicals on www; every `_redirects` rule 301s
+  to the right page; `/about-us/` 308s; unknown URLs 404; http and the bare
+  domain 301 to https://www (the bare domain is still answered by Wix's A
+  records); Cloudflare certificate issued (to 8 March 2027, auto-renews); MX
+  still Google. PageSpeed mobile home page on staging: 100 / 100 / 100.
+  The staging address https://the-cock-web.pages.dev stays up, noindexed.
+- Wix DNS zone as seen 2026-12-08 (owner's screenshot + public lookup):
+  A `@` 185.230.63.107 / .186 / .171 (Wix; gives the bare-domain redirect);
+  CNAME `_dmarc` -> `_dmarc.wixemails.com`; CNAME `s1._domainkey`,
+  `s2._domainkey`, `sel1._domainkey`, `sg` (Wix email, values truncated in the
+  screenshot); CNAME `www` (changed, above); MX Google aspmx set; TXT SPF
+  `v=spf1 include:_spf.google.com ~all` and a google-site-verification. The
+  screenshot stopped at the CNAME section: get the rest before moving DNS.
+- **Wix must NOT be cancelled or downgraded yet**: it still hosts the DNS and
+  the bare-domain redirect. Next job: move DNS off Wix (as planned for
+  Glendower), then Wix can go. The owner has not given the Wix renewal date.
+- This PC's IPv6 drops about one connection in five to ANY Cloudflare site
+  (measured against this site, staging and glendowerbb.com; IPv4 is clean).
+  When testing with curl from here, use `-4`.
+- The owner will correct three old diary entries himself in DiaryPulse
+  (Reignite 18 Dec 2026, Cold Sweat 28 Feb 2027, Back Porch 6 Mar 2027).
 - **Code:** private GitHub repo **`pubpulse10/the-cock-web`**, branch `main`
   (commit straight to main). Cloudflare Pages project `the-cock-web`,
   Git-connected (the owner created it in his own browser via Create
@@ -221,12 +237,9 @@ A static site has nowhere to post a form, so:
 
 ## Still to do
 
-2. Owner: the DiaryPulse enquiry widget link; Search Console access; the Wix
-   renewal date.
-3. On staging: PageSpeed, and the owner's own look through on his phone.
-5. Go-live: `SITE_LIVE=true`, custom domain, change the `www` CNAME in Wix's
-   DNS manager (record the full zone first, as was done for Glendower).
-6. Move DNS off Wix BEFORE Wix is cancelled. Never change the Google MX
+1. Owner: Search Console access (submit the sitemap, watch for errors); the
+   Wix renewal date.
+2. Move DNS off Wix BEFORE Wix is cancelled. Never change the Google MX
    records.
 
 ## Settled with the owner (2026-12-07)
