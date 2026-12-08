@@ -1,9 +1,13 @@
 import { defineConfig } from 'astro/config';
 import fs from 'node:fs';
 
-// SITE_LIVE=true is set ONLY on the production build once the owner has
-// approved go-live. Anything else is staging and is noindexed everywhere.
-const LIVE = process.env.SITE_LIVE === 'true';
+// The live switch is src/data/site.json ("live": true), set on 8 December 2026
+// when the owner said to go live. It is in the code, not a Cloudflare
+// environment variable, because Claude cannot reach the Cloudflare dashboard
+// from this PC. SITE_LIVE=false in the environment forces a staging build.
+// The pages.dev address is noindexed by the header rule below either way.
+const site = JSON.parse(fs.readFileSync(new URL('./src/data/site.json', import.meta.url), 'utf8'));
+const LIVE = process.env.SITE_LIVE === 'true' || (site.live === true && process.env.SITE_LIVE !== 'false');
 
 /** Writes dist/_headers. Staging gets X-Robots-Tag: noindex on every URL. */
 function headersFile() {

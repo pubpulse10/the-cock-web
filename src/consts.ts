@@ -1,7 +1,9 @@
 // Business facts. Change them here, never in a page.
 import diarypulse from './data/diarypulse.json';
 export const SITE_URL = 'https://www.the-cock.co.uk';
-export const LIVE = process.env.SITE_LIVE === 'true';
+import site from './data/site.json';
+// See astro.config.mjs: the same rule, kept in step by hand.
+export const LIVE = process.env.SITE_LIVE === 'true' || (site.live === true && process.env.SITE_LIVE !== 'false');
 
 export const BUSINESS = {
   name: 'The Cock',
