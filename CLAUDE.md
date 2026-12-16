@@ -1,5 +1,7 @@
 # The Cock website: Claude Code context
 
+> **Where the code lives:** Code lives at `C:\Users\steve\Code\the-cock-web` on Steve's laptop, not in OneDrive. GitHub is the only other copy.
+
 The website for **The Cock**, a real ale freehouse at 28 Norwich Street,
 Dereham, Norfolk (`https://www.the-cock.co.uk`). Being rebuilt from Wix as a
 static Astro site for Cloudflare Pages, on the same pattern as the owner's
